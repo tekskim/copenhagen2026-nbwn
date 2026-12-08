@@ -230,12 +230,13 @@ header h1{font-size:20px;font-weight:700;white-space:nowrap}
 .num{position:relative}
 .it.key .num::after,.pin.key::after{content:"★";position:absolute;top:-8px;right:-9px;font-size:13px;line-height:1;color:var(--spark);text-shadow:0 0 2px var(--background),0 0 2px var(--background)}
 .it.flex .num{border-color:var(--input);color:var(--muted-foreground);font-weight:500}
-.it .ct{display:inline-block;font-size:12px;font-weight:500;color:var(--muted-foreground);border:1px solid var(--border);border-radius:var(--radius-sm);padding:0 5px;margin-right:6px;vertical-align:1px}
+.it .ct{display:inline-block;font-size:12px;font-weight:500;color:var(--muted-foreground);border:1px solid var(--border);border-radius:var(--radius-sm);padding:0 5px;margin-left:6px;vertical-align:2px}
+.it .oh{display:flex;gap:4px;align-items:baseline;font-size:12px;color:var(--muted-foreground);margin-top:var(--space-1);line-height:1.5;word-break:keep-all}.it .oh svg{flex:none;position:relative;top:1px}
 .it.opt .num{background:var(--background);color:var(--muted-foreground);border:2px dashed var(--input)}
 .it.home .num{background:var(--muted);border-color:var(--border);color:var(--muted-foreground);border-radius:var(--radius-sm);font-size:12px}
 .it.home{padding-top:var(--space-2);padding-bottom:var(--space-2)}
 .it.home .nm{font-size:14px;color:var(--muted-foreground)}
-.it .tm{font-size:14px;font-weight:600;color:var(--foreground)}
+.it .tm{font-size:14px;font-weight:500;color:var(--muted-foreground);margin-top:2px}
 .it .tm i{font-style:normal;font-weight:400;color:var(--muted-foreground);margin-left:6px}
 .it .nm{font-size:16px;font-weight:700;margin-top:2px}
 .it .ds{font-size:14px;color:var(--muted-foreground);line-height:1.5;margin-top:var(--space-1);word-break:keep-all}
@@ -446,51 +447,51 @@ const DAYS=[
  {p:"nyh",s:10,e:11.4,tm:"오전",key:1,nm:"뉘하운",ds:"운하 옆 색색의 건물 거리. 11:30쯤 아말리엔보르로 출발",mv:"걸어서 10분"},
  {p:"ama",s:11.6,e:12.5,tm:"11:45까지 도착",fix:1,nm:"아말리엔보르 궁전 광장",ds:"12:00 근위병 교대식. 늦으면 사람이 많아 가까이서 보기 어려우니 10~15분 먼저 가서 자리 잡기",mv:"걸어서 3분"},
  {p:"mar",s:12.5,e:13,tm:"낮",nm:"프레데릭 교회",ds:"대리석 교회. 궁전 바로 앞",mv:"걸어서 10분"},
- {p:"am",s:13.2,e:14.2,tm:"점심",nm:"Andersen & Maillard",ds:"커피와 빵. 성탄절 영업은 확인 못 함",mv:"걸어서 Kongens Nytorv역 3분, 메트로 M3로 중앙역 약 5분, 걸어서 숙소 10분"},
+ {p:"am",s:13.2,e:14.2,tm:"점심",nm:"Andersen & Maillard",ds:"커피와 빵",oh:"평소 주말·공휴일 8~18시. 성탄절 영업은 확인 못 함",mv:"걸어서 Kongens Nytorv역 3분, 메트로 M3로 중앙역 약 5분, 걸어서 숙소 10분"},
  {p:"home",home:1,s:14.6,e:16.5,tm:"오후",nm:"숙소에서 쉬기",ds:"저녁 티볼리 전까지 쉬어 가기",mv:"걸어서 약 10분"},
- {p:"vil",s:16.7,e:17.3,tm:"늦은 오후",nm:"Villa Copenhagen 크리스마스 안뜰",ds:"뜨거운 와인(글뢰그)과 공 모양 팬케이크(애블레스키버). 예약 없이",mv:"걸어서 5분"},
- {p:"tiv",s:17.5,e:21,tm:"저녁",key:1,nm:"티볼리 공원",ds:"크리스마스 마켓. 12/25는 11~23시 개장",mv:"걸어서 약 12분"},
+ {p:"vil",s:16.7,e:17.3,tm:"늦은 오후",nm:"Villa Copenhagen 크리스마스 안뜰",ds:"뜨거운 와인(글뢰그)과 공 모양 팬케이크(애블레스키버). 예약 없이",oh:"12시부터 (관광 블로그 기준)",mv:"걸어서 5분"},
+ {p:"tiv",s:17.5,e:21,tm:"저녁",key:1,nm:"티볼리 공원",ds:"크리스마스 마켓",oh:"12/25 11~23시",mv:"걸어서 약 12분"},
  {p:"home",home:1,s:21.3,e:21.5,tm:"밤",nm:"숙소",ds:""}]},
 {d:26,w:"토",hol:1,reg:"코펜하겐",title:"SMK · 건축센터 · 듄 3 IMAX",note:"공휴일. 상점은 쉬고 미술관과 전시관은 엽니다.",items:[
  {p:"home",home:1,s:9.3,e:9.5,tm:"09:30쯤",nm:"숙소 출발",ds:"",mv:"걸어서 중앙역 약 10분, 기차(S-tog)로 Nørreport역 약 4분, 걸어서 10분"},
- {p:"smk",s:10,e:12.5,tm:"10~18시",nm:"SMK 국립미술관",ds:"미술관 카페 Kafeteria SMK에서 쉬어 가기",mv:"걸어서 약 30분 (구시가를 가로질러 항구 쪽으로)"},
- {p:"dac",s:13,e:16,tm:"오후",nm:"덴마크 건축센터(BLOX)",ds:"상설 전시 「So Danish!」, 옥상 카페, 디자인 숍. 1인 135크로네",mv:"항구 산책로를 따라 걸어서 약 25분"},
+ {p:"smk",s:10,e:12.5,tm:"10~18시",nm:"SMK 국립미술관",ds:"미술관 카페 Kafeteria SMK에서 쉬어 가기",oh:"12/26 10~18시",mv:"걸어서 약 30분 (구시가를 가로질러 항구 쪽으로)"},
+ {p:"dac",s:13,e:16,tm:"오후",nm:"덴마크 건축센터(BLOX)",ds:"상설 전시 「So Danish!」, 옥상 카페, 디자인 숍. 1인 135크로네",oh:"10~18시 (휴관일이 12/24·25라 26일은 여는 것으로 봄)",mv:"항구 산책로를 따라 걸어서 약 25분"},
  {p:"vue",s:16.67,e:19.5,tm:"17:00",fix:1,key:1,nm:"듄 3 IMAX",tag:["ok","예매 완료"],ds:"Vue Fisketorvet. 16:40까지 도착. 19:30쯤 끝남. H열 1·2번",mv:"걸어서 15~20분"},
  {p:"home",home:1,s:19.8,e:20,tm:"저녁",nm:"숙소",ds:"저녁은 숙소 근처에서"}]},
 {d:27,w:"일",reg:"훔레벡",title:"루이지애나 미술관",note:"City Pass Large 24시간권(1인 200크로네)으로 기차 왕복과 시내 이동을 모두 탑니다.",items:[
  {p:"home",home:1,s:9.6,e:9.8,tm:"09:45쯤",nm:"숙소 출발",ds:"",mv:"걸어서 중앙역 약 10분"},
  {p:"kh",s:10,e:10.2,tm:"10시쯤",nm:"코펜하겐 중앙역",ds:"City Pass Large를 사고 훔레벡 방향 기차",mv:"기차 약 40분",far:1},
  {p:"hum",s:10.85,e:11,tm:"",nm:"훔레벡역",ds:"",mv:"걸어서 10~15분"},
- {p:"lou",s:11.2,e:17,tm:"11~18시",key:1,nm:"루이지애나 미술관",tag:["ok","예매 완료"],ds:"표 PDF 2장의 QR 코드로 입장. 카페와 조각 공원도 이 표로 들어갑니다",mv:"걸어서 역까지, 기차 약 40분",far:1},
+ {p:"lou",s:11.2,e:17,tm:"11~18시",key:1,nm:"루이지애나 미술관",tag:["ok","예매 완료"],ds:"표 PDF 2장의 QR 코드로 입장. 카페와 조각 공원도 이 표로 들어갑니다",oh:"11~18시",mv:"걸어서 역까지, 기차 약 40분",far:1},
  {p:"kh",s:18,e:18.3,tm:"18시쯤",nm:"중앙역 도착",ds:"연휴가 끝나 마트가 다시 여는 날. 돌아오는 길에 장 보기",mv:"걸어서 약 10분"},
  {p:"home",home:1,s:18.5,e:18.7,tm:"저녁",nm:"숙소",ds:"저녁은 숙소 근처에서"}]},
 {d:28,w:"월",reg:"코펜하겐",title:"운하 투어 · 홀멘 · KAI",note:"홀멘의 Kuglegårdsvej에 가구·조명 가게가 모여 있고, 다리 하나 건너 KAI가 있습니다.",items:[
  {p:"home",home:1,s:9,e:9.2,tm:"09시쯤",nm:"숙소 출발",ds:"",mv:"걸어서 약 5분"},
- {p:"ors",s:9.3,e:10.1,tm:"아침",nm:"ORSA",ds:"숙소 근처 카페에서 느긋하게 아침",mv:TO_C+", 걸어서 5분"},
- {p:"nyh",ct:"투어",s:11,e:12.1,tm:"11:00",nm:"운하 투어",ds:"뉘하운 출발. 10:00~17:30, 30분마다 출발(1시간). 11:00 출발 189크로네",mv:"다리(Inderhavnsbroen)를 건너 걸어서 약 15분"},
- {p:"hrt",s:12.4,e:13.2,tm:"점심",nm:"Hart 베이커리 홀멘",ds:"빵과 커피로 점심",mv:"걸어서 3분"},
- {p:"fer",s:13.3,e:15.1,tm:"오후",nm:"ferm LIVING · Louis Poulsen · Flos",ds:"Kuglegårdsvej 한 거리에 붙어 있는 가구·조명 매장",mv:"걸어서 약 10분"},
- {p:"kai",s:15.5,e:17.5,tm:"15~17시 시작",key:1,nm:"KAI 웰니스",tag:["todo","12/14 예약"],ds:"사우나, 온탕·열탕·냉탕, 옥상 온천. 2시간. 수영복, 수건 2장, 물병 챙기기",mv:"다리를 건너 걸어서 10분"},
+ {p:"ors",s:9.3,e:10.1,tm:"아침",nm:"ORSA",ds:"숙소 근처 카페에서 느긋하게 아침",oh:"평일 7~18시",mv:TO_C+", 걸어서 5분"},
+ {p:"nyh",ct:"투어",s:11,e:12.1,tm:"11:00",nm:"운하 투어",ds:"뉘하운 출발. 1시간. 11:00 출발 189크로네",oh:"10:00~17:30, 30분마다 출발",mv:"다리(Inderhavnsbroen)를 건너 걸어서 약 15분"},
+ {p:"hrt",s:12.4,e:13.2,tm:"점심",nm:"Hart 베이커리 홀멘",ds:"빵과 커피로 점심",oh:"평일 7:30~18시",mv:"걸어서 3분"},
+ {p:"fer",s:13.3,e:15.1,tm:"오후",nm:"ferm LIVING · Louis Poulsen · Flos",ds:"Kuglegårdsvej 한 거리에 붙어 있는 가구·조명 매장",oh:"ferm LIVING 10~18시 · Louis Poulsen 평일 8~17시 · Flos 확인 못 함",mv:"걸어서 약 10분"},
+ {p:"kai",s:15.5,e:17.5,tm:"15~17시 시작",key:1,nm:"KAI 웰니스",tag:["todo","12/14 예약"],ds:"사우나, 온탕·열탕·냉탕, 옥상 온천. 2시간. 수영복, 수건 2장, 물병 챙기기",oh:"6~21시. 예약한 시간대에 들어감",mv:"다리를 건너 걸어서 10분"},
  {p:"kgn",s:17.75,e:17.9,tm:"저녁",nm:"Kongens Nytorv역",ds:"",mv:"메트로 M3로 중앙역 약 5분, 걸어서 약 10분"},
  {p:"home",home:1,s:18.3,e:18.5,tm:"저녁",nm:"숙소",ds:"저녁은 숙소 근처에서"}]},
 {d:29,w:"화",reg:"코펜하겐",title:"디자인뮤지엄 · 브레드가데 · 스트뢰에 쇼핑",note:"상점이 정상 영업하는 날. 가구·소품 가게를 걸어서 차례로 둘러봅니다.",items:[
  {p:"home",home:1,s:9.3,e:9.5,tm:"09:30쯤",nm:"숙소 출발",ds:"",mv:TO_C+", 걸어서 약 15분"},
- {p:"des",s:10,e:11.3,tm:"10시",nm:"디자인뮤지엄 덴마크",ds:"안에 있는 Format 카페에서 커피",mv:"걸어서 5분"},
- {p:"chs",s:11.4,e:12.4,tm:"오전",nm:"Carl Hansen & Søn",ds:"같은 브레드가데에 Helle Mardahl과 Klassik(둘 다 11시부터)",mv:"걸어서 5분"},
- {p:"fra",s:12.5,e:13,tm:"낮",nm:"Frama",ds:"1878년 약국 건물을 고친 매장. 카페 Apotek 57이 함께 있음",mv:"걸어서 약 20분"},
- {p:"tor",s:13.4,e:14.3,tm:"점심",nm:"토르브할렌 시장",ds:"",mv:"걸어서 10분"},
- {p:"tek",s:14.5,e:15.1,tm:"오후",nm:"Tekla · A.C. Perch's",ds:"침구·리넨 매장과 1835년부터 이어 온 차 가게",mv:"걸어서 5분"},
- {p:"run",s:15.2,e:15.7,tm:"오후",nm:"원형탑 전망대",ds:"지나가는 길에 올라가 보기",mv:"걸어서 5분"},
- {p:"arh",s:15.8,e:16.5,tm:"오후",nm:"Studio Arhoj · Antik K",ds:"유약 도자기 공방 매장과 빈티지 도자기 가게. Antik K는 17시까지",mv:"걸어서 3분"},
- {p:"str",s:16.6,e:18.4,tm:"오후",key:1,nm:"스트뢰에 거리 쇼핑",ds:"Amagertorv에 Illums Bolighus(19시까지), Royal Copenhagen, HAY House가 붙어 있음",mv:"걸어서 약 25분. 짐이 많으면 Gammel Strand역에서 메트로 M3로 중앙역"},
+ {p:"des",s:10,e:11.3,tm:"10시",nm:"디자인뮤지엄 덴마크",ds:"안에 있는 Format 카페에서 커피",oh:"화요일 10~18시",mv:"걸어서 5분"},
+ {p:"chs",s:11.4,e:12.4,tm:"오전",nm:"Carl Hansen & Søn",ds:"같은 브레드가데에 Helle Mardahl과 Klassik",oh:"Carl Hansen & Søn 10~18시 · Helle Mardahl 11~17:30 · Klassik 11~18시",mv:"걸어서 5분"},
+ {p:"fra",s:12.5,e:13,tm:"낮",nm:"Frama",ds:"1878년 약국 건물을 고친 매장. 카페 Apotek 57이 함께 있음",oh:"10~17시 (12/28~30 매장 공지)",mv:"걸어서 약 20분"},
+ {p:"tor",s:13.4,e:14.3,tm:"점심",nm:"토르브할렌 시장",ds:"",oh:"평일 10~19시",mv:"걸어서 10분"},
+ {p:"tek",s:14.5,e:15.1,tm:"오후",nm:"Tekla · A.C. Perch's",ds:"침구·리넨 매장과 1835년부터 이어 온 차 가게",oh:"Tekla 11~18시 · A.C. Perch's 9~18시",mv:"걸어서 5분"},
+ {p:"run",s:15.2,e:15.7,tm:"오후",nm:"원형탑 전망대",ds:"지나가는 길에 올라가 보기",oh:"겨울 10~18시",mv:"걸어서 5분"},
+ {p:"arh",s:15.8,e:16.5,tm:"오후",nm:"Studio Arhoj · Antik K",ds:"유약 도자기 공방 매장과 빈티지 도자기 가게",oh:"Studio Arhoj 10~18시 · Antik K 12~17시",mv:"걸어서 3분"},
+ {p:"str",s:16.6,e:18.4,tm:"오후",key:1,nm:"스트뢰에 거리 쇼핑",ds:"Amagertorv에 Illums Bolighus, Royal Copenhagen, HAY House가 붙어 있음",oh:"Illums Bolighus 10~19시 · Royal Copenhagen 10~18시 · HAY House 10~18시",mv:"걸어서 약 25분. 짐이 많으면 Gammel Strand역에서 메트로 M3로 중앙역"},
  {p:"home",home:1,s:18.8,e:19,tm:"저녁",nm:"숙소",ds:"저녁은 숙소 근처에서"}]},
 {d:30,w:"수",reg:"코펜하겐 → 서울",title:"글립토테크 · 베스터브로 · 출국",note:"21:50까지 체크인·짐 부치기를 마칩니다. 3시간 전(20:20)까지 공항 도착을 권합니다.",items:[
  {p:"home",home:1,s:9.5,e:10,tm:"오전",nm:"숙소 체크아웃",ds:"짐을 들고 나옵니다",mv:"걸어서 중앙역 약 10분"},
- {p:"kh",s:10.2,e:10.5,tm:"오전",nm:"중앙역에 짐 맡기기",ds:"Istedgade 쪽 출구 옆 보관함(24시간 70~80크로네). 칸이 없으면 같은 자리 직원 보관소(75~85크로네). 05:30~01:00. 아침에 SAS 앱으로 짐을 일찍 부칠 수 있는지도 확인",mv:"걸어서 7분"},
- {p:"gly",s:10.7,e:13.5,tm:"낮",nm:"글립토테크 미술관",ds:"유리 지붕 아래 겨울 정원 카페에서 쉬어 가기. 10~17시. 이날은 매달 마지막 수요일 무료 입장일이라 붐빌 수 있습니다",mv:"걸어서 약 25분 (또는 버스)"},
- {p:"dor",s:14,e:14.8,tm:"오후",nm:"Dora",ds:"새것과 빈티지 생활 소품. Værnedamsvej는 작은 가게와 카페가 모인 거리",mv:"걸어서 약 10분"},
- {p:"dmr",s:15,e:15.6,tm:"오후",nm:"Dansk Made for Rooms",ds:"가구·도자기 가게. 영업시간 확인 못 함",mv:"걸어서 약 7분"},
- {p:"pro",s:15.8,e:16.6,tm:"오후",nm:"Prolog Coffee Bar",ds:"미트패킹 지구의 커피 바. 출국 전 저녁도 이 근처에서",mv:"걸어서 중앙역 약 10분"},
+ {p:"kh",s:10.2,e:10.5,tm:"오전",nm:"중앙역에 짐 맡기기",ds:"Istedgade 쪽 출구 옆 보관함(24시간 70~80크로네). 칸이 없으면 같은 자리 직원 보관소(75~85크로네). 아침에 SAS 앱으로 짐을 일찍 부칠 수 있는지도 확인",oh:"보관함 5:30~1:00",mv:"걸어서 7분"},
+ {p:"gly",s:10.7,e:13.5,tm:"낮",nm:"글립토테크 미술관",ds:"유리 지붕 아래 겨울 정원 카페에서 쉬어 가기. 이날은 매달 마지막 수요일 무료 입장일이라 붐빌 수 있습니다",oh:"10~17시",mv:"걸어서 약 25분 (또는 버스)"},
+ {p:"dor",s:14,e:14.8,tm:"오후",nm:"Dora",ds:"새것과 빈티지 생활 소품. Værnedamsvej는 작은 가게와 카페가 모인 거리",oh:"평일 10~18시",mv:"걸어서 약 10분"},
+ {p:"dmr",s:15,e:15.6,tm:"오후",nm:"Dansk Made for Rooms",ds:"가구·도자기 가게",oh:"확인 못 함",mv:"걸어서 약 7분"},
+ {p:"pro",s:15.8,e:16.6,tm:"오후",nm:"Prolog Coffee Bar",ds:"미트패킹 지구의 커피 바. 출국 전 저녁도 이 근처에서",oh:"평일 7~18시",mv:"걸어서 중앙역 약 10분"},
  {p:"kh",s:19,e:19.4,tm:"19:00쯤",nm:"중앙역에서 짐 찾기",ds:"",mv:"기차 약 15분"},
  {p:"cph",s:19.9,e:23.33,tm:"23:20 출발",fix:1,nm:"코펜하겐 공항",ds:"20:00 전후 도착. SK987편. 21:50 체크인 마감"}]},
 {d:31,w:"목",reg:"코펜하겐 → 서울",title:"인천 도착",note:"시각은 각 도시의 현지 시각입니다. 코펜하겐보다 서울이 8시간 빠릅니다.",items:[
@@ -554,6 +555,7 @@ const CAT={hotel:"숙소",gmp:"공항",hnd:"공항",icn:"공항",cph:"공항",kh
 const FLEX=new Set(["카페","빵집","가게","식당","크리스마스 마켓"]);
 const cat=x=>x.home?'':(x.ct||CAT[x.p]||'');
 const cls=x=>`${x.key?'key':''} ${x.opt?'opt':''} ${x.home?'home':''} ${!x.key&&!x.home&&!x.opt&&FLEX.has(cat(x))?'flex':''}`;
+const when=x=>x.fix||x.s==null?(x.tm||''):hh(r10(x.s))+(x.e-x.s>0.3?'~'+hh(r10(x.e)):'');
 function label(x,n){return x.home?'숙':String(n)}
 function show(i){
  cur=Math.max(0,Math.min(DAYS.length-1,i)); sel=-1; const D=DAYS[cur]; const wasHome=!$('#home').hidden; $('#home').hidden=true; $('#app').hidden=false; if(wasHome)scrollTo(0,0); renderDays(); map.closePopup(); history.replaceState(null,'','#d='+D.d);
@@ -575,10 +577,9 @@ function show(i){
  document.querySelectorAll('#axis .blk[data-k]').forEach(e=>{ if(e.scrollWidth>e.clientWidth+1&&e.clientWidth<64){const x=D.items[+e.dataset.k]; e.textContent=x.home?'숙':String(x.n); e.classList.add('short');} });
  // 목록
  let l=''; D.items.forEach((x,k)=>{
-  const est=x.s!=null&&!x.fix?`<i>예상 ${hh(r10(x.s))}${x.e-x.s>0.3?'~'+hh(r10(x.e)):''}</i>`:'';
-  l+=`<div class="it ${cls(x)}" data-k="${k}"><div class="num">${label(x,x.n)}</div><div><div class="tm">${cat(x)?`<span class="ct">${cat(x)}</span>`:''}${x.tm||'&nbsp;'}${est}</div><div class="nm">${x.nm}${x.tag?`<span class="tag ${x.tag[0]}">${x.tag[1]}</span>`:''}</div>${x.ds?`<div class="ds">${x.ds}</div>`:''}<a class="gm" href="${gmap(x.p)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="구글 지도에서 열기" aria-label="구글 지도에서 열기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></div></div>`;
+  l+=`<div class="it ${cls(x)}" data-k="${k}"><div class="num">${label(x,x.n)}</div><div><div class="nm">${x.nm}${cat(x)?`<span class="ct">${cat(x)}</span>`:''}${x.tag?`<span class="tag ${x.tag[0]}">${x.tag[1]}</span>`:''}</div><div class="tm">${when(x)}</div>${x.ds?`<div class="ds">${x.ds}</div>`:''}${x.oh?`<div class="oh"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>운영 ${x.oh}</div>`:''}<a class="gm" href="${gmap(x.p)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="구글 지도에서 열기" aria-label="구글 지도에서 열기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></div></div>`;
   if(x.mv)l+=`<div class="mv">${x.mv}</div>`;});
- l+=`<div id="foot">「예상」이라고 적힌 시각은 동선을 보려고 넣은 어림값입니다. 비행기, 근위병 교대, 영화처럼 정해진 시각에는 「예상」이 붙지 않습니다. 걷는 시간은 지도상 거리로 어림한 값입니다. 회색 네모 「숙」 핀이 숙소입니다. ★ 검은 번호는 그날 꼭 갈 곳, 검은 테두리 번호는 일정에 넣은 곳, 옅은 테두리 번호는 카페·가게처럼 그날 사정에 따라 바꿔도 되는 곳입니다.</div>`;
+ l+=`<div id="foot">장소 이름 아래 시각은 동선을 보려고 넣은 어림값입니다. 비행기, 근위병 교대, 영화처럼 정해진 시각만 그대로 적었습니다. 시계 표시 줄은 미술관·가게처럼 문 닫는 시간이 있는 곳의 운영 시간입니다. 걷는 시간은 지도상 거리로 어림한 값입니다. 회색 네모 「숙」 핀이 숙소입니다. ★ 검은 번호는 그날 꼭 갈 곳, 검은 테두리 번호는 일정에 넣은 곳, 옅은 테두리 번호는 카페·가게처럼 그날 사정에 따라 바꿔도 되는 곳입니다.</div>`;
  $('#list').innerHTML=l; $('#list').scrollTop=0;
  // 지도
  layer.clearLayers(); pins=[]; const placed={}; const pts=[];
