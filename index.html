@@ -320,6 +320,7 @@ header h1{font-size:20px;font-weight:700;white-space:nowrap}
 .hbk tr:last-child td{border-bottom:1px solid var(--border)}
 .hbk .dt{white-space:nowrap;color:var(--muted-foreground);width:1%}
 .hbk b{display:block;font-weight:600}.hbk td span{color:var(--muted-foreground)}
+.hbk .bl{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:2px}.hbk .bl a{color:var(--foreground);text-decoration:underline;text-underline-offset:2px}
 .hbk .st{text-align:right;white-space:nowrap;width:1%}.hbk .st .tag{margin-left:0}
 #hmust{list-style:none}
 #hmust li{font-size:14px;line-height:1.5;padding:var(--space-2) 0;border-top:1px solid var(--border)}
@@ -375,7 +376,7 @@ header h1{font-size:20px;font-weight:700;white-space:nowrap}
     </div>
     <div class="hc">
       <section><h2>예약 현황</h2><div id="hbook"></div></section>
-      <section><h2>꼭 기억할 것</h2><ul id="hmust"></ul></section>
+      <section><h2>기억할 것</h2><ul id="hmust"></ul></section>
       <section><h2>숙소</h2><div id="hquick"></div></section>
     </div>
   </div>
@@ -412,7 +413,7 @@ const TO_C="걸어서 중앙역 약 10분, 메트로 M3로 Kongens Nytorv역까�
 // 말풍선 주의사항 (날짜|항목 이름)
 const TIPS={"24|코펜하겐 공항": ["입국 심사와 짐 찾기에 40~50분쯤 걸린다고 잡았습니다", "기차표는 타기 전에 Rejsebillet 앱이나 발권기에서 신용카드로 삽니다"], "24|코펜하겐 중앙역": ["이날 큰 마트는 쉽니다. 역 안 매장에서 첫날 먹을 것을 삽니다"], "24|숙소 체크인, 쉬기": ["체크인은 15시 이후. 열쇠 보관함으로 들어갑니다"], "24|시청 광장": ["시내버스는 17:30~22:00에 멈춥니다"], "24|스트뢰에 거리": ["가게는 거의 닫혀 있습니다. 조명을 보며 걷는 산책입니다"], "25|아말리엔보르 궁전 광장": ["근위병 교대는 매일 12:00. 조금 일찍 가서 자리를 잡습니다"], "25|프레데릭 교회": ["크리스마스 예배 때는 안을 못 볼 수 있습니다(확인 못 함)"], "25|티볼리 공원": ["12/25는 11~23시 개장", "입장권이 따로 있습니다"], "26|로센보르 성": ["10~16시", "왕관과 보물은 지하 보물실에 있습니다"], "26|원형탑 전망대": ["겨울에는 매일 10~18시", "천문대는 복원 공사로 닫혀 있습니다"], "26|크리스티안스보르 궁전": ["10~17시. 행사가 있으면 갑자기 닫을 수 있습니다", "마구간은 13:30~16:00이라 먼저 봅니다"], "26|듄 3 IMAX": ["16:40까지 도착", "H열 1·2번. 표 QR 코드는 Gmail에 있습니다"], "27|코펜하겐 중앙역": ["City Pass Large 24시간권(1인 200크로네)을 앱이나 발권기에서 삽니다"], "27|루이지애나 미술관": ["11~18시", "표 PDF의 QR 코드로 입장. 카페와 조각 공원도 이 표로 들어갑니다"], "27|중앙역 도착": ["돌아오는 길에 남은 일정에 먹을 장을 봅니다"], "28|운하 투어": ["11:00 출발, 1시간. 어른 189크로네", "겨울에는 지붕 있는 난방 배로 다닙니다"], "28|구세주 교회": ["탑은 날씨가 나쁘면 닫습니다", "탑 꼭대기 쪽 계단은 바깥에 나 있습니다"], "28|크리스티아니아": ["사진 촬영을 하지 말라는 구역이 있습니다. 안내판을 따릅니다"], "28|KAI 웰니스": ["예약한 2시간 안에 옷 갈아입기까지 마칩니다", "수영복, 수건 2장, 샤워용품, 슬리퍼, 물병", "들어가기 전에 비누로 씻습니다. 사진 촬영 금지"], "29|토르브할렌 시장": ["평소 평일 10~19시"], "29|티볼리 공원": ["12/29는 11~22시"], "29|디자인뮤지엄 덴마크": ["평소 화요일 10~18시"], "30|중앙역에 짐 맡기기": ["Istedgade 쪽 출구 옆 보관함, 24시간 70~80크로네", "칸이 없으면 같은 자리 직원 보관소(75~85크로네)"], "30|글립토테크 미술관": ["매달 마지막 수요일 무료 입장일이라 붐빌 수 있습니다", "큰 가방은 못 들고 들어갑니다"], "30|코펜하겐 공항": ["21:50까지 체크인·짐 부치기 마감(출발 90분 전)", "20:20까지 공항 도착을 권합니다"], "31|코펜하겐 공항": ["SK987편. 비행 약 11시간 40분"]};
 // 장소 사진 (위키미디어 공용, 자유 이용 사진)
-const IMG={"nyh": {"a": "European Commission", "l": "CC BY 4.0"}, "ama": {"a": "European Commission / Joshua Andrew Gross", "l": "CC BY 4.0"}, "mar": {"a": "Lars Mongs, Arxfoto", "l": "CC BY 4.0"}, "kas": {"a": "CucombreLibre from New York, NY, USA", "l": "CC BY 2.0"}, "tiv": {"a": "European Commission", "l": "CC BY 4.0"}, "ros": {"a": "Falk2", "l": "CC BY-SA 4.0"}, "run": {"a": "Avda", "l": "CC BY-SA 3.0"}, "chb": {"a": "Julian Herzog (Website)", "l": "CC BY 4.0"}, "lou": {"a": "Lars Plougmann", "l": "CC BY-SA 2.0"}, "vfk": {"a": "Avda", "l": "CC BY-SA 3.0"}, "chr": {"a": "Franklin Heijnen", "l": "CC BY-SA 2.0"}, "ill": {"a": "Fred Romero from Paris, France", "l": "CC BY 2.0"}, "gly": {"a": "kallerna", "l": "CC BY-SA 4.0"}, "des": {"a": "Patti Manolis", "l": "CC BY 2.0"}, "rad": {"a": "European Commission", "l": "CC BY 4.0"}, "str": {"a": "Olga Itenberg", "l": "CC BY 2.0"}, "vue": {"a": "kallerna", "l": "CC BY-SA 4.0"}};
+const IMG={"nyh": {"a": "European Commission", "l": "CC BY 4.0"}, "ama": {"a": "European Commission / Joshua Andrew Gross", "l": "CC BY 4.0"}, "mar": {"a": "Lars Mongs, Arxfoto", "l": "CC BY 4.0"}, "kas": {"a": "CucombreLibre from New York, NY, USA", "l": "CC BY 2.0"}, "tiv": {"a": "European Commission", "l": "CC BY 4.0"}, "ros": {"a": "Falk2", "l": "CC BY-SA 4.0"}, "run": {"a": "Avda", "l": "CC BY-SA 3.0"}, "chb": {"a": "Julian Herzog (Website)", "l": "CC BY 4.0"}, "lou": {"a": "Lars Plougmann", "l": "CC BY-SA 2.0"}, "vfk": {"a": "Avda", "l": "CC BY-SA 3.0"}, "chr": {"a": "Franklin Heijnen", "l": "CC BY-SA 2.0"}, "ill": {"a": "Fred Romero from Paris, France", "l": "CC BY 2.0"}, "gly": {"a": "kallerna", "l": "CC BY-SA 4.0"}, "des": {"a": "Patti Manolis", "l": "CC BY 2.0"}, "rad": {"a": "European Commission", "l": "CC BY 4.0"}, "str": {"a": "Olga Itenberg", "l": "CC BY 2.0"}, "vue": {"a": "kallerna", "l": "CC BY-SA 4.0"}, "kai": {"a": "XYZA-2400", "l": "CC0"}};
 const DAYS=[
 {d:23,w:"수",reg:"서울 → 도쿄",title:"하네다 공항 호텔",note:"시각은 각 도시의 현지 시각입니다.",items:[
  {p:"gmp",s:17.5,e:19.5,tm:"19:30 출발",fix:1,nm:"김포공항",ds:"KE2105편",mv:"비행 약 2시간",far:1},
@@ -600,15 +601,16 @@ function pick(k,fromMap){
 {const z=document.querySelector('.leaflet-control-zoom'),a=document.createElement('a');a.href='#';a.id='fit';a.title=a.ariaLabel='이 날 동선 전체 보기';a.setAttribute('role','button');a.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg>';L.DomEvent.disableClickPropagation(a);a.onclick=e=>{e.preventDefault();fit()};z.appendChild(a);}
 
 // ── 홈 화면 ──
+const ML=q=>"https://mail.google.com/mail/#search/"+encodeURIComponent(q);
 const BOOK=[
- ["12/23","KE2105 김포 → 하네다","19:30 출발",["ok","예약 완료"]],
- ["12/23","Villa Fontaine Grand 하네다 1박","Trip.com",["ok","예약 완료"]],
- ["12/24","SK984 하네다 → 코펜하겐","09:55 출발",["ok","예약 완료"]],
- ["12/24~30","에어비앤비 6박","체크인 15시 이후",["ok","예약 완료"]],
- ["12/26","듄 3 IMAX, Vue Fisketorvet","17:00 · H열 1·2번",["ok","예매 완료"]],
- ["12/27","루이지애나 미술관","날짜 지정 없는 표 2장",["ok","예매 완료"]],
- ["12/28","KAI 웰니스","15~17시 시작 시간대",["todo","12/14 예약"]],
- ["12/30","SK987 코펜하겐 → 인천","23:20 출발",["ok","예약 완료"]]];
+ ["12/23","KE2105 김포 → 하네다","19:30 출발",["ok","예약 완료"],[["메일",ML("KE2105")]]],
+ ["12/23","Villa Fontaine Grand 하네다 1박","Trip.com",["ok","예약 완료"],[["메일",ML('"Villa Fontaine"')],["Trip.com 주문","https://kr.trip.com/order/all"]]],
+ ["12/24","SK984 하네다 → 코펜하겐","09:55 출발",["ok","예약 완료"],[["메일",ML("SK984")]]],
+ ["12/24~30","에어비앤비 6박","체크인 15시 이후",["ok","예약 완료"],[["메일",ML("from:airbnb (Copenhagen OR 코펜하겐 OR København)")],["에어비앤비 여행","https://www.airbnb.co.kr/trips"]]],
+ ["12/26","듄 3 IMAX, Vue Fisketorvet","17:00 · H열 1·2번",["ok","예매 완료"],[["메일",ML("Vue Fisketorvet")]]],
+ ["12/27","루이지애나 미술관","날짜 지정 없는 표 2장",["ok","예매 완료"],[["메일",ML("Louisiana")]]],
+ ["12/28","KAI 웰니스","15~17시 시작 시간대",["todo","12/14 예약"],[["예약 페이지","https://computicket.dk/kbhswc/booking"]]],
+ ["12/30","SK987 코펜하겐 → 인천","23:20 출발",["ok","예약 완료"],[["메일",ML("SK987")]]]];
 const MUST=[
  ["12/14","KAI 웰니스 12/28분 예약이 열립니다. 못 잡으면 12/16에 12/30분을 예약합니다"],
  ["12/24","크리스마스이브. 상점과 식당이 일찍 닫고 시내버스는 17:30~22:00에 멈춥니다. 저녁은 예약하거나 사 들고 들어갑니다"],
@@ -624,13 +626,13 @@ function renderHome(){
  else if(left>0){now=`<p class="ey">출발까지</p><p class="big">${left}일</p><p class="sub">12월 23일 수요일 19:30 김포공항 출발(KE2105)</p>`;}
  else {now=`<p class="ey">여행이 끝났습니다</p><p class="big">8박 9일 코펜하겐</p>`;}
  $('#hnow').innerHTML=now;
- const used=new Set();
+ const used=new Set(), THUMB={25:"tiv",28:"kai"};
  $('#hdays').innerHTML=DAYS.map((D,i)=>{
-  const cand=D.items.filter(x=>!x.home&&IMG[x.p]); const ph=cand.find(x=>x.key&&!used.has(x.p))||cand.find(x=>!used.has(x.p))||cand[0]; if(ph)used.add(ph.p);
+  const cand=D.items.filter(x=>!x.home&&IMG[x.p]); const ph=cand.find(x=>x.p==THUMB[D.d])||cand.find(x=>x.key&&!used.has(x.p))||cand.find(x=>!used.has(x.p))||cand[0]; if(ph)used.add(ph.p);
   let hi=D.items.filter(x=>x.key); if(!hi.length)hi=D.items.filter(x=>x.fix);
   hi=hi.slice(0,2).map(x=>`<span>${esc(x.fix?x.tm:(x.tm||''))} ${esc(x.nm)}</span>`).join('');
   return `<button class="hd ${di==i?'today':''}" data-i="${i}">${ph?`<img src="img/${ph.p}.jpg" alt="" width="64" height="64">`:`<span class="ph"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span>`}<span class="hdt"><span class="dd ${D.hol?'hol':''}">12/${D.d} ${D.w}</span><b>${esc(D.title)}</b><span class="hk">${hi}</span></span></button>`}).join('');
- $('#hbook').innerHTML='<table class="hbk"><tbody>'+BOOK.map(b=>`<tr><td class="dt">${b[0]}</td><td><b>${esc(b[1])}</b><span>${esc(b[2])}</span></td><td class="st">${b[3]?`<span class="tag ${b[3][0]}">${b[3][1]}</span>`:''}</td></tr>`).join('')+'</tbody></table>';
+ $('#hbook').innerHTML='<table class="hbk"><tbody>'+BOOK.map(b=>`<tr><td class="dt">${b[0]}</td><td><b>${esc(b[1])}</b><span>${esc(b[2])}</span>${b[4]?`<span class="bl">${b[4].map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join("")}</span>`:""}</td><td class="st">${b[3]?`<span class="tag ${b[3][0]}">${b[3][1]}</span>`:''}</td></tr>`).join('')+'</tbody></table>';
  $('#hmust').innerHTML=MUST.map(m=>`<li><span class="dt">${m[0]}</span>${esc(m[1])}</li>`).join('');
  $('#hquick').innerHTML=`<div class="hq"><span class="lb">주소</span><span>Gasværksvej 27, 1656 København V<br><small>에어비앤비 · 열쇠 보관함 · 중앙역에서 걸어서 약 10분</small></span><a class="hb" href="${gmap('home')}" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg> 구글 지도</a></div>`;
  document.querySelectorAll('#home [data-i]').forEach(b=>b.onclick=()=>show(+b.dataset.i));
