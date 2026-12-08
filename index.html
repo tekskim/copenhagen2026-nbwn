@@ -376,7 +376,7 @@ header h1{font-size:20px;font-weight:700;white-space:nowrap}
     <div class="hc">
       <section><h2>예약 현황</h2><div id="hbook"></div></section>
       <section><h2>꼭 기억할 것</h2><ul id="hmust"></ul></section>
-      <section><h2>숙소와 시간</h2><div id="hquick"></div></section>
+      <section><h2>숙소</h2><div id="hquick"></div></section>
     </div>
   </div>
 </main>
@@ -414,7 +414,7 @@ const TIPS={"24|코펜하겐 공항": ["입국 심사와 짐 찾기에 40~50분�
 // 장소 사진 (위키미디어 공용, 자유 이용 사진)
 const IMG={"nyh": {"a": "European Commission", "l": "CC BY 4.0"}, "ama": {"a": "European Commission / Joshua Andrew Gross", "l": "CC BY 4.0"}, "mar": {"a": "Lars Mongs, Arxfoto", "l": "CC BY 4.0"}, "kas": {"a": "CucombreLibre from New York, NY, USA", "l": "CC BY 2.0"}, "tiv": {"a": "European Commission", "l": "CC BY 4.0"}, "ros": {"a": "Falk2", "l": "CC BY-SA 4.0"}, "run": {"a": "Avda", "l": "CC BY-SA 3.0"}, "chb": {"a": "Julian Herzog (Website)", "l": "CC BY 4.0"}, "lou": {"a": "Lars Plougmann", "l": "CC BY-SA 2.0"}, "vfk": {"a": "Avda", "l": "CC BY-SA 3.0"}, "chr": {"a": "Franklin Heijnen", "l": "CC BY-SA 2.0"}, "ill": {"a": "Fred Romero from Paris, France", "l": "CC BY 2.0"}, "gly": {"a": "kallerna", "l": "CC BY-SA 4.0"}, "des": {"a": "Patti Manolis", "l": "CC BY 2.0"}, "rad": {"a": "European Commission", "l": "CC BY 4.0"}, "str": {"a": "Olga Itenberg", "l": "CC BY 2.0"}, "vue": {"a": "kallerna", "l": "CC BY-SA 4.0"}};
 const DAYS=[
-{d:23,w:"수",reg:"서울 → 도쿄",title:"하네다 공항에서 하룻밤",note:"시각은 각 도시의 현지 시각입니다.",items:[
+{d:23,w:"수",reg:"서울 → 도쿄",title:"하네다 공항 호텔",note:"시각은 각 도시의 현지 시각입니다.",items:[
  {p:"gmp",s:17.5,e:19.5,tm:"19:30 출발",fix:1,nm:"김포공항",ds:"KE2105편",mv:"비행 약 2시간",far:1},
  {p:"hnd",s:21.58,e:22.2,tm:"21:35 도착",fix:1,nm:"하네다공항 제3터미널",ds:"",mv:"터미널과 이어진 호텔까지 걸어서"},
  {p:"hotel",home:1,s:22.4,e:24,tm:"밤",nm:"Villa Fontaine Grand 하네다 체크인",ds:"수페리어 퀸룸. 조식 불포함"}]},
@@ -427,7 +427,7 @@ const DAYS=[
  {p:"rad",s:19,e:19.7,tm:"저녁",nm:"시청 광장",ds:"야경 산책",mv:"걸어서 5분"},
  {p:"str",s:19.8,e:20.8,tm:"저녁",nm:"스트뢰에 거리",ds:"크리스마스 장식 야경",mv:"걸어서 약 22분 (버스는 22시까지 멈춤)"},
  {p:"home",home:1,s:21.2,e:21.4,tm:"밤",nm:"숙소",ds:""}]},
-{d:25,w:"금",hol:1,reg:"코펜하겐",title:"야외 산책의 날",note:"크리스마스. 박물관이 대부분 쉬어서 야외 위주로 다닙니다.",items:[
+{d:25,w:"금",hol:1,reg:"코펜하겐",title:"뉘하운 · 아말리엔보르 · 티볼리",note:"크리스마스. 박물관이 대부분 쉬어서 야외 위주로 다닙니다.",items:[
  {p:"home",home:1,s:9.3,e:9.5,tm:"09:30쯤",nm:"숙소 출발",ds:"",mv:TO_C+", 걸어서 5분"},
  {p:"nyh",s:10,e:11.4,tm:"오전",key:1,nm:"뉘하운",ds:"운하 옆 색색의 건물 거리",mv:"걸어서 10분"},
  {p:"ama",s:11.6,e:12.5,tm:"12:00",fix:1,nm:"아말리엔보르 궁전 광장",ds:"근위병 교대식",mv:"걸어서 3분"},
@@ -437,7 +437,7 @@ const DAYS=[
  {p:"home",home:1,s:16.2,e:17.2,tm:"오후",nm:"숙소에서 쉬기",ds:"추운 날 오래 걸은 뒤라 한 번 쉬어 가기",mv:"걸어서 약 12분"},
  {p:"tiv",s:17.5,e:21,tm:"저녁",key:1,nm:"티볼리 공원",ds:"크리스마스 마켓. 12/25는 11~23시 개장",mv:"걸어서 약 12분"},
  {p:"home",home:1,s:21.3,e:21.5,tm:"밤",nm:"숙소",ds:""}]},
-{d:26,w:"토",hol:1,reg:"코펜하겐",title:"성과 궁전, 그리고 영화",note:"공휴일. 관광지는 대부분 열고 상점은 쉽니다.",items:[
+{d:26,w:"토",hol:1,reg:"코펜하겐",title:"로센보르 · 원형탑 · 듄 3 IMAX",note:"공휴일. 관광지는 대부분 열고 상점은 쉽니다.",items:[
  {p:"home",home:1,s:9.3,e:9.5,tm:"09:30쯤",nm:"숙소 출발",ds:"",mv:"걸어서 중앙역 약 10분, 기차(S-tog)로 Nørreport역 약 4분, 걸어서 5분"},
  {p:"ros",s:10,e:12,tm:"10~16시",nm:"로센보르 성",ds:"왕의 정원과 함께",mv:"걸어서 10분"},
  {p:"run",s:13,e:14,tm:"점심 후",nm:"원형탑 전망대",ds:"",mv:"걸어서 10분"},
@@ -451,7 +451,7 @@ const DAYS=[
  {p:"lou",s:11.2,e:17,tm:"11~18시",key:1,nm:"루이지애나 미술관",tag:["ok","예매 완료"],ds:"표 PDF 2장의 QR 코드로 입장. 카페와 조각 공원도 이 표로 들어갑니다",mv:"걸어서 역까지, 기차 약 40분",far:1},
  {p:"kh",s:18,e:18.3,tm:"18시쯤",nm:"중앙역 도착",ds:"연휴가 끝나 마트가 다시 여는 날. 돌아오는 길에 장 보기",mv:"걸어서 약 10분"},
  {p:"home",home:1,s:18.5,e:18.7,tm:"저녁",nm:"숙소",ds:"저녁은 숙소 근처에서"}]},
-{d:28,w:"월",reg:"코펜하겐",title:"운하와 웰니스",note:"디자인뮤지엄 등은 월요일에 쉽니다. 로센보르(10~16시)와 크리스티안스보르(10~17시)는 이날도 엽니다.",items:[
+{d:28,w:"월",reg:"코펜하겐",title:"운하 투어 · 크리스티아니아 · KAI",note:"디자인뮤지엄 등은 월요일에 쉽니다. 로센보르(10~16시)와 크리스티안스보르(10~17시)는 이날도 엽니다.",items:[
  {p:"home",home:1,s:10.2,e:10.4,tm:"10시쯤",nm:"숙소 출발",ds:"",mv:TO_C+", 걸어서 5분"},
  {p:"nyh",s:11,e:12.1,tm:"오전 늦게",nm:"운하 투어",ds:"뉘하운 출발. 10:00~17:30, 30분마다 출발(1시간). 11:00 출발 189크로네",mv:"다리(Inderhavnsbroen)를 건너 걸어서 15분"},
  {p:"vfk",s:13.2,e:14,tm:"점심 후",nm:"구세주 교회",ds:"크리스티안스하운 산책. 탑은 겨울에 닫을 수 있습니다",mv:"걸어서 5분"},
@@ -459,7 +459,7 @@ const DAYS=[
  {p:"kai",s:15.5,e:17.5,tm:"15~17시 시작",key:1,nm:"KAI 웰니스",tag:["todo","12/14 예약"],ds:"사우나, 온탕·열탕·냉탕, 옥상 온천. 2시간. 수영복, 수건 2장, 물병 챙기기",mv:"다리를 건너 걸어서 10분"},
  {p:"kgn",s:17.75,e:17.9,tm:"저녁",nm:"Kongens Nytorv역",ds:"",mv:"메트로 M3로 중앙역 약 5분, 걸어서 약 10분"},
  {p:"home",home:1,s:18.3,e:18.5,tm:"저녁",nm:"숙소",ds:"저녁은 숙소 근처에서"}]},
-{d:29,w:"화",reg:"코펜하겐",title:"여유 있게 쇼핑",note:"상점이 정상 영업하는 날. 일정을 일부러 비워 뒀습니다.",items:[
+{d:29,w:"화",reg:"코펜하겐",title:"토르브할렌 · 스트뢰에 쇼핑",note:"상점이 정상 영업하는 날. 일정을 일부러 비워 뒀습니다.",items:[
  {p:"home",home:1,s:11.2,e:11.4,tm:"11시쯤",nm:"숙소 출발",ds:"",mv:"걸어서 중앙역 약 10분, 기차(S-tog)로 Nørreport역 약 4분"},
  {p:"tor",s:12,e:13.4,tm:"점심",nm:"토르브할렌 시장",ds:"",mv:"걸어서 10분"},
  {p:"str",s:13.6,e:15.4,tm:"오후",key:1,nm:"스트뢰에 거리 쇼핑",ds:"",mv:"같은 거리"},
@@ -468,14 +468,14 @@ const DAYS=[
  {p:"tiv",s:18.2,e:20,tm:"저녁",opt:1,nm:"티볼리 공원",tag:["opt","선택"],ds:"12/25에 못 갔으면",mv:"걸어서 약 12분"},
  {p:"home",home:1,s:20.2,e:20.4,tm:"밤",nm:"숙소",ds:""},
  {p:"des",opt:1,tm:"시간이 남으면",nm:"디자인뮤지엄 덴마크",tag:["opt","선택"],ds:"쇼핑 경로에서 북동쪽으로 벗어나 있습니다. 연말 운영 시간 확인 필요"}]},
-{d:30,w:"수",reg:"코펜하겐 → 서울",title:"마지막 날",note:"21:50까지 체크인·짐 부치기를 마칩니다. 3시간 전(20:20)까지 공항 도착을 권합니다.",items:[
+{d:30,w:"수",reg:"코펜하겐 → 서울",title:"글립토테크 · 출국",note:"21:50까지 체크인·짐 부치기를 마칩니다. 3시간 전(20:20)까지 공항 도착을 권합니다.",items:[
  {p:"home",home:1,s:9.5,e:10,tm:"오전",nm:"숙소 체크아웃",ds:"짐을 들고 나옵니다",mv:"걸어서 중앙역 약 10분"},
  {p:"kh",s:10.2,e:10.5,tm:"오전",nm:"중앙역에 짐 맡기기",ds:"Istedgade 쪽 출구 옆 보관함(24시간 70~80크로네). 칸이 없으면 같은 자리 직원 보관소(75~85크로네). 05:30~01:00. 아침에 SAS 앱으로 짐을 일찍 부칠 수 있는지도 확인",mv:"걸어서 7분"},
  {p:"gly",s:11,e:14,tm:"낮",nm:"글립토테크 미술관",ds:"티볼리와 중앙역 옆. 10~17시. 이날은 매달 마지막 수요일 무료 입장일이라 붐빌 수 있습니다. 큰 가방은 못 들고 들어갑니다",mv:"걸어서 10분"},
  {p:"str",s:14.5,e:18.5,tm:"오후",nm:"남은 쇼핑",ds:"스트뢰에 거리. 18:30쯤 중앙역으로 출발",mv:"걸어서 중앙역 약 15분"},
  {p:"kh",s:19,e:19.4,tm:"19:00쯤",nm:"중앙역에서 짐 찾기",ds:"",mv:"기차 약 15분"},
  {p:"cph",s:19.9,e:23.33,tm:"23:20 출발",fix:1,nm:"코펜하겐 공항",ds:"20:00 전후 도착. SK987편. 21:50 체크인 마감"}]},
-{d:31,w:"목",reg:"코펜하겐 → 서울",title:"집으로",note:"시각은 각 도시의 현지 시각입니다. 코펜하겐보다 서울이 8시간 빠릅니다.",items:[
+{d:31,w:"목",reg:"코펜하겐 → 서울",title:"인천 도착",note:"시각은 각 도시의 현지 시각입니다. 코펜하겐보다 서울이 8시간 빠릅니다.",items:[
  {p:"cph",s:0,e:0.4,tm:"전날 23:20 출발",fix:1,nm:"코펜하겐 공항",ds:"SK987편",mv:"비행 약 11시간 40분",far:1},
  {p:"icn",s:19,e:20,tm:"19:00 도착",fix:1,nm:"인천공항",ds:""}]}
 ];
@@ -601,14 +601,14 @@ function pick(k,fromMap){
 
 // ── 홈 화면 ──
 const BOOK=[
- ["12/23","KE2105 김포 → 하네다","19:30 출발",null],
+ ["12/23","KE2105 김포 → 하네다","19:30 출발",["ok","예약 완료"]],
  ["12/23","Villa Fontaine Grand 하네다 1박","Trip.com",["ok","예약 완료"]],
- ["12/24","SK984 하네다 → 코펜하겐","09:55 출발",null],
+ ["12/24","SK984 하네다 → 코펜하겐","09:55 출발",["ok","예약 완료"]],
  ["12/24~30","에어비앤비 6박","체크인 15시 이후",["ok","예약 완료"]],
  ["12/26","듄 3 IMAX, Vue Fisketorvet","17:00 · H열 1·2번",["ok","예매 완료"]],
  ["12/27","루이지애나 미술관","날짜 지정 없는 표 2장",["ok","예매 완료"]],
  ["12/28","KAI 웰니스","15~17시 시작 시간대",["todo","12/14 예약"]],
- ["12/30","SK987 코펜하겐 → 인천","23:20 출발",null]];
+ ["12/30","SK987 코펜하겐 → 인천","23:20 출발",["ok","예약 완료"]]];
 const MUST=[
  ["12/14","KAI 웰니스 12/28분 예약이 열립니다. 못 잡으면 12/16에 12/30분을 예약합니다"],
  ["12/24","크리스마스이브. 상점과 식당이 일찍 닫고 시내버스는 17:30~22:00에 멈춥니다. 저녁은 예약하거나 사 들고 들어갑니다"],
@@ -616,7 +616,6 @@ const MUST=[
  ["12/30","21:50까지 체크인·짐 부치기 마감. 20:20까지 공항에 도착합니다"]];
 const HOMEP=P.home;
 function dayIdx(){const t=new Date(),y=t.getFullYear(),m=t.getMonth()+1,d=t.getDate(); return (y==2026&&m==12)?DAYS.findIndex(x=>x.d==d):-1}
-function clock(tz){return new Date().toLocaleTimeString('ko-KR',{timeZone:tz,hour:'numeric',minute:'2-digit'})}
 function renderHome(){
  const t=new Date(), dep=new Date(2026,11,23), today=new Date(t.getFullYear(),t.getMonth(),t.getDate());
  const left=Math.round((dep-today)/864e5), di=dayIdx();
@@ -633,13 +632,11 @@ function renderHome(){
   return `<button class="hd ${di==i?'today':''}" data-i="${i}">${ph?`<img src="img/${ph.p}.jpg" alt="" width="64" height="64">`:`<span class="ph"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span>`}<span class="hdt"><span class="dd ${D.hol?'hol':''}">12/${D.d} ${D.w}</span><b>${esc(D.title)}</b><span class="hk">${hi}</span></span></button>`}).join('');
  $('#hbook').innerHTML='<table class="hbk"><tbody>'+BOOK.map(b=>`<tr><td class="dt">${b[0]}</td><td><b>${esc(b[1])}</b><span>${esc(b[2])}</span></td><td class="st">${b[3]?`<span class="tag ${b[3][0]}">${b[3][1]}</span>`:''}</td></tr>`).join('')+'</tbody></table>';
  $('#hmust').innerHTML=MUST.map(m=>`<li><span class="dt">${m[0]}</span>${esc(m[1])}</li>`).join('');
- $('#hquick').innerHTML=`<div class="hq"><span class="lb">숙소</span><span>Gasværksvej 27, 1656 København V<br><small>에어비앤비 · 열쇠 보관함 · 중앙역에서 걸어서 약 10분</small></span><a class="hb" href="${gmap('home')}" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg> 구글 지도</a></div>
- <div class="hq"><span class="lb">지금 시각</span><span>서울 <b>${clock('Asia/Seoul')}</b> · 코펜하겐 <b>${clock('Europe/Copenhagen')}</b><br><small>코펜하겐은 서울보다 8시간 늦습니다. 도쿄는 서울과 같습니다</small></span></div>`;
+ $('#hquick').innerHTML=`<div class="hq"><span class="lb">주소</span><span>Gasværksvej 27, 1656 København V<br><small>에어비앤비 · 열쇠 보관함 · 중앙역에서 걸어서 약 10분</small></span><a class="hb" href="${gmap('home')}" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg> 구글 지도</a></div>`;
  document.querySelectorAll('#home [data-i]').forEach(b=>b.onclick=()=>show(+b.dataset.i));
 }
 function goHome(){ $('#app').hidden=true; $('#home').hidden=false; map.closePopup(); renderHome(); if(location.hash!=='#home')history.replaceState(null,'','#home'); scrollTo(0,0); }
 $('#homebtn').onclick=goHome;
-setInterval(()=>{if(!$('#home').hidden)renderHome()},60000);
 document.addEventListener('keydown',e=>{ if(!$('#home').hidden)return; if(e.key=='ArrowLeft')show(cur-1); if(e.key=='ArrowRight')show(cur+1);
  if(e.key=='ArrowDown'){e.preventDefault();pick(Math.min(DAYS[cur].items.length-1,sel+1))} if(e.key=='ArrowUp'){e.preventDefault();pick(Math.max(0,sel-1))}});
 window.addEventListener('resize',()=>map.invalidateSize());
