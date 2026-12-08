@@ -7,7 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="코펜하겐">
-<meta name="theme-color" content="#1F3A5F">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a0e" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="lib/leaflet.css">
@@ -17,112 +18,287 @@
 <script src="lib/pmtiles.js"></script>
 <script src="lib/protomaps-leaflet.js"></script>
 <style>
+:root, [data-theme="light"] {
+  --background: #ffffff;
+  --foreground: #101820;
+  --card: #ffffff;
+  --card-foreground: #101820;
+  --popover: #ffffff;
+  --popover-foreground: #101820;
+  --primary: #101820;
+  --primary-foreground: #ffffff;
+  --secondary: #e7e9ed;
+  --secondary-foreground: #101820;
+  --muted: #f5f6f8;
+  --muted-foreground: #5a616b;
+  --accent: #eef0f3;
+  --accent-foreground: #101820;
+  --border: #e2e4e9;
+  --edge: #dadcdf;
+  --edge-strong: #101820;
+  --input: #868a8e;
+  --ring: #101820;
+  --inverse: #101820;
+  --on-inverse: #c9cdd3;
+  --destructive: #c81e1e;
+  --destructive-foreground: #ffffff;
+  --destructive-soft: #fdecec;
+  --success: #0f7b3f;
+  --success-soft: #e7f6ee;
+  --warning: #9a5b00;
+  --warning-soft: #fff4de;
+  --info: #1d5fd1;
+  --info-soft: #eaf1fd;
+  --thaki-black: #101820;
+  --cloud-gray: #97999b;
+  --spark: #d6402f;
+  --on-spark: #ffffff;
+  --chart-1: #4f7fbe;
+  --chart-2: #c8775a;
+  --chart-3: #60bd93;
+  --chart-4: #d09d53;
+  --silver: #c9cdd3;
+  --silver-high: #e7e9ed;
+  --ink: #070a0e;
+  --paper: #f5f6f8;
+  --scrim: rgba(16, 24, 32, 0.48);
+  --shadow-xs: 0 1px 2px 0 rgba(16, 24, 32, 0.05);
+  --shadow-sm: 0 1px 3px 0 rgba(16, 24, 32, 0.08), 0 1px 2px -1px rgba(16, 24, 32, 0.08);
+  --shadow-md: 0 4px 12px -2px rgba(16, 24, 32, 0.10), 0 2px 4px -2px rgba(16, 24, 32, 0.06);
+  --shadow-lg: 0 16px 40px -8px rgba(16, 24, 32, 0.18), 0 4px 12px -4px rgba(16, 24, 32, 0.08);
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) {
+  --background: #070a0e;
+  --foreground: #edeff3;
+  --card: #0b0f14;
+  --card-foreground: #edeff3;
+  --popover: #141a22;
+  --popover-foreground: #edeff3;
+  --primary: #edeff3;
+  --primary-foreground: #101820;
+  --secondary: #1e252e;
+  --secondary-foreground: #edeff3;
+  --muted: #141a22;
+  --muted-foreground: #9aa0a8;
+  --accent: #1a2029;
+  --accent-foreground: #edeff3;
+  --border: #1e252e;
+  --edge: #2a323c;
+  --edge-strong: #edeff3;
+  --input: #6b727c;
+  --ring: #c9cdd3;
+  --inverse: #e7e9ed;
+  --on-inverse: #101820;
+  --destructive: #ff6b6b;
+  --destructive-foreground: #101820;
+  --destructive-soft: #3a1517;
+  --success: #4cc38a;
+  --success-soft: #0f2a1d;
+  --warning: #f2b54a;
+  --warning-soft: #33240a;
+  --info: #7aa7ff;
+  --info-soft: #12213d;
+  --thaki-black: #101820;
+  --cloud-gray: #97999b;
+  --spark: #d6402f;
+  --on-spark: #ffffff;
+  --chart-1: #5788c7;
+  --chart-2: #b06245;
+  --chart-3: #49a77d;
+  --chart-4: #b9883c;
+  --silver: #c9cdd3;
+  --silver-high: #e7e9ed;
+  --ink: #070a0e;
+  --paper: #f5f6f8;
+  --scrim: rgba(0, 0, 0, 0.64);
+  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.5), 0 1px 2px -1px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.6), 0 2px 4px -2px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 16px 40px -8px rgba(0, 0, 0, 0.7), 0 4px 12px -4px rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}
+}
+[data-theme="dark"] {
+  --background: #070a0e;
+  --foreground: #edeff3;
+  --card: #0b0f14;
+  --card-foreground: #edeff3;
+  --popover: #141a22;
+  --popover-foreground: #edeff3;
+  --primary: #edeff3;
+  --primary-foreground: #101820;
+  --secondary: #1e252e;
+  --secondary-foreground: #edeff3;
+  --muted: #141a22;
+  --muted-foreground: #9aa0a8;
+  --accent: #1a2029;
+  --accent-foreground: #edeff3;
+  --border: #1e252e;
+  --edge: #2a323c;
+  --edge-strong: #edeff3;
+  --input: #6b727c;
+  --ring: #c9cdd3;
+  --inverse: #e7e9ed;
+  --on-inverse: #101820;
+  --destructive: #ff6b6b;
+  --destructive-foreground: #101820;
+  --destructive-soft: #3a1517;
+  --success: #4cc38a;
+  --success-soft: #0f2a1d;
+  --warning: #f2b54a;
+  --warning-soft: #33240a;
+  --info: #7aa7ff;
+  --info-soft: #12213d;
+  --thaki-black: #101820;
+  --cloud-gray: #97999b;
+  --spark: #d6402f;
+  --on-spark: #ffffff;
+  --chart-1: #5788c7;
+  --chart-2: #b06245;
+  --chart-3: #49a77d;
+  --chart-4: #b9883c;
+  --silver: #c9cdd3;
+  --silver-high: #e7e9ed;
+  --ink: #070a0e;
+  --paper: #f5f6f8;
+  --scrim: rgba(0, 0, 0, 0.64);
+  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.5), 0 1px 2px -1px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.6), 0 2px 4px -2px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 16px 40px -8px rgba(0, 0, 0, 0.7), 0 4px 12px -4px rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+  --font-display: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", "Malgun Gothic", system-ui, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", "Malgun Gothic", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--navy:#1F3A5F;--red:#C8102E;--bg:#F6F3EC;--ink:#1C2430;--sub:#5B6675;--line:#DDD7CA;--gold:#8A6D3B;--home:#2E7D5B}
-html,body{height:100%;background:var(--bg);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased}
+html,body{height:100%;background:var(--background);color:var(--foreground);font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,.it:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
 #app{height:100%;display:grid;grid-template-rows:auto auto 1fr;grid-template-columns:400px 1fr;grid-template-areas:"head head" "time time" "list map"}
-header{grid-area:head;display:flex;align-items:center;gap:18px;padding:14px 22px 10px;flex-wrap:wrap}
-header h1{font-size:20px;font-weight:800;letter-spacing:-.4px;white-space:nowrap}
-#days{display:flex;gap:6px;flex-wrap:wrap}
-#days button{min-width:54px;padding:6px 8px 7px;border-radius:12px;background:#fff;border:1px solid var(--line);line-height:1.15;text-align:center}
-#days button b{display:block;font-size:17px;font-weight:800}
-#days button span{font-size:11px;color:var(--sub);font-weight:600}
-#days button.hol b{color:var(--red)}
-#days button.on{background:var(--navy);border-color:var(--navy);color:#fff}
-#days button.on span,#days button.on b{color:#fff}
-#time{grid-area:time;padding:6px 22px 14px;min-width:0}
-#dayhead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
-#dayhead .t{font-size:24px;font-weight:800;letter-spacing:-.6px}
-#dayhead .r{font-size:15px;font-weight:700;color:var(--gold)}
-#dayhead .n{font-size:14px;color:var(--sub)}
-#axis{position:relative;height:66px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+header{grid-area:head;display:flex;align-items:center;gap:var(--space-4);padding:var(--space-4) var(--space-6) var(--space-2);flex-wrap:wrap;border-bottom:1px solid var(--border)}
+header h1{font-size:20px;font-weight:700;white-space:nowrap}
+#days{display:flex;gap:var(--space-1);flex-wrap:wrap}
+#days button{min-width:52px;padding:6px 8px;border-radius:var(--radius-md);background:var(--background);border:1px solid var(--border);line-height:1.2;text-align:center}
+#days button:hover{background:var(--accent)}
+#days button b{display:block;font-size:16px;font-weight:700}
+#days button span{font-size:12px;color:var(--muted-foreground);font-weight:500}
+#days button.hol b{color:var(--spark)}
+#days button.on{background:var(--primary);border-color:var(--primary);color:var(--primary-foreground)}
+#days button.on span,#days button.on b{color:var(--primary-foreground)}
+#time{grid-area:time;padding:var(--space-4) var(--space-6);min-width:0}
+#dayhead{display:flex;align-items:baseline;gap:var(--space-3);flex-wrap:wrap;margin-bottom:var(--space-3)}
+#dayhead .t{font-size:24px;font-weight:700}
+#dayhead .r{font-size:16px;font-weight:600;color:var(--muted-foreground)}
+#dayhead .n{font-size:14px;color:var(--muted-foreground);line-height:1.5}
+#axis{position:relative;height:66px;background:var(--background);border:1px solid var(--border);border-radius:var(--radius-lg);overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
 #axisin{position:relative;height:100%;min-width:100%}
-#axis .tick{position:absolute;top:0;bottom:0;border-left:1px solid #EFEBE2}
-#axis .tick span{white-space:nowrap;position:absolute;bottom:3px;left:4px;font-size:10px;color:#A39E92;font-weight:600}
-#axis .blk{position:absolute;top:8px;height:34px;border-radius:8px;background:#D9E2EE;border:1.5px solid var(--navy);color:var(--navy);font-size:12px;font-weight:700;padding:0 6px;display:flex;align-items:center;overflow:hidden;white-space:nowrap;cursor:pointer;min-width:22px}
-#axis .blk.key{background:#F8D9DE;border-color:var(--red);color:#8E1B2B}
-#axis .blk.opt{background:#F1EEE6;border-style:dashed;border-color:#A39E92;color:#6B665C}
-#axis .blk.home{background:#DDEFE6;border-color:var(--home);color:#1E5A40}
-#axis .blk.move{top:18px;height:14px;border-radius:7px;background:repeating-linear-gradient(90deg,#B9B3A5 0 6px,transparent 6px 10px);border:0;padding:0;min-width:0}
-#axis .blk.sel{box-shadow:0 0 0 3px rgba(31,58,95,.28);z-index:2}
+#axis .tick{position:absolute;top:0;bottom:0;border-left:1px solid var(--border)}
+#axis .tick span{white-space:nowrap;position:absolute;bottom:3px;left:4px;font-size:12px;color:var(--muted-foreground)}
+#axis .blk{position:absolute;top:8px;height:34px;border-radius:var(--radius-sm);background:var(--secondary);border:1px solid var(--edge);color:var(--foreground);font-size:12px;font-weight:600;padding:0 6px;display:flex;align-items:center;overflow:hidden;white-space:nowrap;cursor:pointer;min-width:22px}
+#axis .blk.key{background:var(--primary);border-color:var(--primary);color:var(--primary-foreground)}
+#axis .blk.opt{background:var(--background);border-style:dashed;border-color:var(--input);color:var(--muted-foreground)}
+#axis .blk.home{background:var(--muted);border-color:var(--border);color:var(--muted-foreground)}
+#axis .blk.move{top:18px;height:14px;border-radius:0;background:repeating-linear-gradient(90deg,var(--input) 0 6px,transparent 6px 10px);border:0;padding:0;min-width:0;opacity:.6}
+#axis .blk.sel{outline:2px solid var(--ring);outline-offset:2px;z-index:2}
 #axis .blk.short{justify-content:center;padding:0}
 #axis .blk .tx{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-#list{grid-area:list;overflow:auto;padding:4px 14px 20px 22px}
-.it{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:11px 12px;border-radius:14px;cursor:pointer}
-.it:hover{background:#EFEBE2}
-.it.sel{background:#fff;box-shadow:0 4px 18px rgba(31,58,95,.10)}
-.num{width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:2px}
-.it.key .num{background:var(--red)}
-.it.opt .num{background:#fff;color:#6B665C;border:2px dashed #A39E92}
-.it.home .num{background:var(--home);font-size:12px}
-.it.home{padding-top:8px;padding-bottom:8px}
-.it.home .nm{font-size:15px;color:#1E5A40}
-.it .tm{font-size:13px;font-weight:700;color:var(--gold)}
-.it .tm i{font-style:normal;font-weight:600;color:#A39E92;margin-left:6px}
-.it .nm{font-size:17px;font-weight:700;letter-spacing:-.3px;margin-top:1px}
-.it .ds{font-size:13.5px;color:var(--sub);line-height:1.45;margin-top:3px;word-break:keep-all}
-.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:2px}
-.tag.ok{background:#DCEFE3;color:#1E6B40}.tag.todo{background:#FCE3D2;color:#B04A12}.tag.opt{background:#ECE8DE;color:#6B665C}
-.mv{margin:0 0 0 27px;padding:4px 0 4px 31px;border-left:2px dashed #C9C3B6;font-size:12.5px;color:#8B8577;font-weight:600;line-height:1.45;word-break:keep-all}
-#foot{font-size:12px;color:#8B8577;line-height:1.6;padding:16px 12px 0;word-break:keep-all}
-#mapwrap{grid-area:map;position:relative;margin:4px 22px 20px 0;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+#list{grid-area:list;overflow:auto;padding:var(--space-1) var(--space-4) var(--space-6) var(--space-6)}
+.it{display:grid;grid-template-columns:32px 1fr;gap:var(--space-3);padding:var(--space-3);border-radius:var(--radius-md);cursor:pointer}
+.it:hover{background:var(--accent)}
+.it.sel{background:var(--accent)}
+.num{width:28px;height:28px;border-radius:50%;background:var(--background);color:var(--foreground);border:2px solid var(--foreground);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.it.key .num{background:var(--primary);border-color:var(--primary);color:var(--primary-foreground)}
+.it.opt .num{background:var(--background);color:var(--muted-foreground);border:2px dashed var(--input)}
+.it.home .num{background:var(--muted);border-color:var(--border);color:var(--muted-foreground);border-radius:var(--radius-sm);font-size:12px}
+.it.home{padding-top:var(--space-2);padding-bottom:var(--space-2)}
+.it.home .nm{font-size:14px;color:var(--muted-foreground)}
+.it .tm{font-size:14px;font-weight:600;color:var(--foreground)}
+.it .tm i{font-style:normal;font-weight:400;color:var(--muted-foreground);margin-left:6px}
+.it .nm{font-size:16px;font-weight:700;margin-top:2px}
+.it .ds{font-size:14px;color:var(--muted-foreground);line-height:1.5;margin-top:var(--space-1);word-break:keep-all}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 6px;border-radius:var(--radius-sm);margin-left:6px;vertical-align:2px}
+.tag.ok{background:var(--success-soft);color:var(--success)}.tag.todo{background:var(--warning-soft);color:var(--warning)}.tag.opt{background:var(--muted);color:var(--muted-foreground)}
+.mv{margin:0 0 0 27px;padding:var(--space-1) 0 var(--space-1) 30px;border-left:2px dashed var(--border);font-size:12px;color:var(--muted-foreground);line-height:1.5;word-break:keep-all}
+#foot{font-size:12px;color:var(--muted-foreground);line-height:1.6;padding:var(--space-4) var(--space-3) 0;word-break:keep-all}
+#mapwrap{grid-area:map;position:relative;margin:var(--space-1) var(--space-6) var(--space-6) 0;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border)}
 #map{position:absolute;inset:0}
-.pin{width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font:800 14px/30px "Apple SD Gothic Neo",sans-serif;text-align:center;border:2.5px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3)}
-.pin.key{background:var(--red)}
-.pin.opt{background:#fff;color:#6B665C;border:2px dashed #8B8577}
-.pin.home{background:var(--home);font-size:12px;border-radius:9px}
-.pin.sel{transform:scale(1.3);box-shadow:0 0 0 5px rgba(31,58,95,.25),0 2px 8px rgba(0,0,0,.3)}
-.leaflet-tooltip.lbl{background:#fff;border:0;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.18);font:700 12.5px "Apple SD Gothic Neo",sans-serif;color:var(--ink);padding:4px 8px}
+.pin{width:28px;height:28px;border-radius:50%;background:var(--background);color:var(--foreground);font:700 14px/24px var(--font-sans);text-align:center;border:2px solid var(--foreground);box-shadow:var(--shadow-sm)}
+.pin.key{background:var(--primary);color:var(--primary-foreground);border-color:var(--background)}
+.pin.opt{background:var(--background);color:var(--muted-foreground);border:2px dashed var(--input)}
+.pin.home{background:var(--muted);color:var(--foreground);border-color:var(--foreground);font-size:12px;border-radius:var(--radius-sm)}
+.pin.sel{transform:scale(1.3);outline:2px solid var(--ring);outline-offset:2px}
+.leaflet-container{font-family:var(--font-sans);background:var(--muted)}
+.leaflet-tooltip.lbl{background:var(--popover);color:var(--popover-foreground);border:1px solid var(--border);border-radius:var(--radius-md);box-shadow:var(--shadow-md);font:600 12px var(--font-sans);padding:4px 8px}
 .leaflet-tooltip.lbl:before{display:none}
-.leaflet-tooltip.lbl small{font-weight:600;color:var(--gold);margin-right:5px}
-.leaflet-tooltip.sv{font:600 12px "Apple SD Gothic Neo",sans-serif;border-radius:7px;padding:3px 7px}
-.leaflet-popup-content{font:13px/1.5 "Apple SD Gothic Neo",sans-serif;margin:12px 14px}
-.leaflet-popup-content b{font-size:14.5px}
-.leaflet-popup-content .c{font-size:11.5px;font-weight:700;color:var(--gold)}
-.leaflet-popup-content .m{color:var(--sub);margin-top:2px}
-.leaflet-popup-content a{color:var(--navy);font-weight:700}
-#nav{position:absolute;right:12px;top:12px;z-index:500;display:flex;gap:6px}
-#nav button{background:#fff;border-radius:10px;padding:7px 12px;font-size:13px;font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,.18)}
-#saved{position:absolute;left:12px;bottom:28px;z-index:500;background:#fff;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.18);padding:10px 12px;font-size:13px;min-width:190px}
-#saved h3{font-size:12px;font-weight:800;color:var(--sub);margin-bottom:6px}
-#saved label{display:flex;align-items:center;gap:7px;padding:3px 0;cursor:pointer;font-weight:600}
-#saved label i{width:11px;height:11px;border-radius:50%;flex:none;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
-#saved label em{font-style:normal;font-size:11.5px;color:#A39E92;font-weight:600}
-#saved label.off{color:#A39E92;cursor:default}
-.mc{display:flex;align-items:center;justify-content:center;border-radius:50%;background:#5B5446;color:#fff;font:800 13px/1 "Apple SD Gothic Neo",sans-serif;border:3px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.35)}
-.sv{width:24px;height:24px;border-radius:50%;background:#fff;border:2.5px solid #1F3A5F;font-size:13px;line-height:19px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.25)}
-.leaflet-tooltip.svt{font:600 12px "Apple SD Gothic Neo",sans-serif;border-radius:7px;padding:3px 7px}
-#saved h3{cursor:pointer;display:flex;justify-content:space-between;gap:10px}#saved h3:after{content:"접기";font-weight:600;color:#A39E92}
+.leaflet-tooltip.lbl small{font-weight:500;color:var(--muted-foreground);margin-right:5px}
+.leaflet-tooltip.sv,.leaflet-tooltip.svt{font:500 12px var(--font-sans);border-radius:var(--radius-md);padding:3px 7px}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--popover);color:var(--popover-foreground);border-radius:var(--radius-lg);box-shadow:var(--shadow-md)}
+.leaflet-popup-content{font:14px/1.5 var(--font-sans);margin:var(--space-3) var(--space-4)}
+.leaflet-popup-content b{font-size:16px}
+.leaflet-popup-content .c{font-size:12px;font-weight:500;color:var(--muted-foreground)}
+.leaflet-popup-content .m{color:var(--muted-foreground);margin-top:2px}
+.leaflet-popup-content a{color:var(--foreground);font-weight:600;text-decoration:underline}
+.leaflet-bar a{background:var(--popover);color:var(--foreground);border-color:var(--border)}
+#nav{position:absolute;right:var(--space-3);top:var(--space-3);z-index:500;display:flex;gap:var(--space-1)}
+#nav button{background:var(--popover);color:var(--popover-foreground);border:1px solid var(--border);border-radius:var(--radius-md);padding:6px 12px;font-size:14px;font-weight:500;box-shadow:var(--shadow-md)}
+#nav button:hover{background:var(--accent)}
+#saved{position:absolute;left:var(--space-3);bottom:28px;z-index:500;background:var(--popover);color:var(--popover-foreground);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);padding:var(--space-3);font-size:14px;min-width:190px}
+#saved h3{font-size:12px;font-weight:600;color:var(--muted-foreground);margin-bottom:6px}
+#saved label{display:flex;align-items:center;gap:var(--space-2);padding:3px 0;cursor:pointer;font-weight:500}
+#saved label i{width:12px;height:12px;border-radius:50%;flex:none;background:var(--background);border:3px solid}
+#saved label em{font-style:normal;font-size:12px;color:var(--muted-foreground);font-weight:400}
+#saved label.off{color:var(--muted-foreground);cursor:default}
+#saved input{accent-color:var(--primary)}
+.mc{display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--secondary);color:var(--muted-foreground);font:500 12px/1 var(--font-sans);border:1px solid var(--input);box-shadow:var(--shadow-sm)}
+.leaflet-control-attribution.leaflet-control{background:var(--popover);color:var(--muted-foreground)}
+.leaflet-control-attribution a{color:var(--muted-foreground)}
+.sv{width:24px;height:24px;border-radius:50%;background:var(--background);border:2px solid var(--chart-1);font-size:12px;line-height:20px;text-align:center;box-shadow:var(--shadow-sm)}
+#saved h3{cursor:pointer;display:flex;justify-content:space-between;gap:var(--space-3)}#saved h3:after{content:"접기";font-weight:400;color:var(--muted-foreground)}
 #saved.fold h3:after{content:"펼치기"}#saved.fold #savedlist{display:none}
-#saved label i{background:#fff;border:3px solid}
 #saved label span{line-height:1.3}
-#cats{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;max-width:260px}
-#cats button{font-size:12px;font-weight:700;padding:4px 8px;border-radius:999px;background:#F1EEE6;border:1px solid #E2DDD1}
-#cats button em{font-style:normal;color:#8B8577;font-weight:600}
-#cats button.off{opacity:.35;text-decoration:line-through}
+#cats{display:flex;flex-wrap:wrap;gap:var(--space-1);margin-top:var(--space-2);max-width:260px}
+#cats button{font-size:12px;font-weight:500;padding:3px 8px;border-radius:var(--radius-sm);background:var(--secondary);border:1px solid var(--border)}
+#cats button em{font-style:normal;color:var(--muted-foreground);font-weight:400}
+#cats button.off{opacity:.4;text-decoration:line-through}
 @media (max-width:820px){
  #app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 58vh auto;grid-template-areas:"head" "time" "map" "list";height:auto;min-height:100%}
- header{padding:12px 14px 8px}#time{padding:4px 14px 10px}
- #mapwrap{margin:0 14px 6px}#list{padding:4px 8px 24px;overflow:visible}
- #days button{min-width:44px;padding:5px 4px 6px}#days button b{font-size:15px}
+ header{padding:var(--space-3) var(--space-4) var(--space-2)}#time{padding:var(--space-3) var(--space-4)}
+ #mapwrap{margin:0 var(--space-4) var(--space-2)}#list{padding:var(--space-1) var(--space-2) var(--space-6);overflow:visible}
+ #days button{min-width:44px;padding:5px 4px}#days button b{font-size:16px}
  #axis{height:76px}
  #axis .blk{font-size:14px;height:40px}
  #axis .blk.move{top:21px}
- #axis .tick span{font-size:12px}
- #dayhead .t{font-size:22px}#dayhead .r{font-size:16px}#dayhead .n{font-size:15px;line-height:1.45}
- header h1{font-size:21px}
- #days button span{font-size:12.5px}
- .it .nm{font-size:19px}.it .tm{font-size:15px}.it .ds{font-size:16px;line-height:1.5}
- .it.home .nm{font-size:17px}
- .mv{font-size:14.5px}
+ #dayhead .t{font-size:24px}#dayhead .r{font-size:16px}#dayhead .n{font-size:16px}
+ header h1{font-size:20px}
+ #days button span{font-size:12px}
+ .it .nm{font-size:20px}.it .tm{font-size:16px}.it .ds{font-size:16px}
+ .it.home .nm{font-size:16px}
+ .mv{font-size:14px}
  #foot{font-size:14px}
  .leaflet-tooltip.lbl{font-size:14px;padding:5px 9px}
- .leaflet-tooltip.svt{font-size:13.5px}
- .leaflet-popup-content{font-size:15px}.leaflet-popup-content b{font-size:16.5px}.leaflet-popup-content .c{font-size:13px}
- #nav button{font-size:15px;padding:9px 13px}
+ .leaflet-tooltip.svt{font-size:14px}
+ .leaflet-popup-content{font-size:16px}.leaflet-popup-content b{font-size:20px}.leaflet-popup-content .c{font-size:14px}
+ #nav button{font-size:16px;padding:8px 12px}
  .leaflet-control-zoom a{width:36px!important;height:36px!important;line-height:36px!important}
- #saved{bottom:22px;padding:10px 12px;min-width:0;font-size:14.5px}
+ #saved{bottom:22px;min-width:0;font-size:16px}
  #saved h3{font-size:14px}
  #cats button{font-size:14px;padding:6px 10px}
 }
@@ -139,6 +315,7 @@ header h1{font-size:20px;font-weight:800;letter-spacing:-.4px;white-space:nowrap
   </div>
 </div>
 <script>
+const cv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 // 장소 좌표 (OpenStreetMap 검색으로 확인)
 const P={
  home:[55.67028,12.55798,"숙소 (Gasværksvej 27)"], hotel:[35.5463,139.7686,"Villa Fontaine Grand 하네다"],
@@ -227,7 +404,7 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:8,attribut
   try{
     const buf=await (await fetch('map.pmtiles')).arrayBuffer();
     const pm=new pmtiles.PMTiles({getKey:()=>'map.pmtiles',getBytes:async(o,l)=>({data:buf.slice(o,o+l)})});
-    protomapsL.leafletLayer({url:pm,flavor:'light',lang:'en',minZoom:9,maxZoom:18,maxDataZoom:14,attribution:'&copy; OpenStreetMap · Protomaps'}).addTo(map);
+    protomapsL.leafletLayer({url:pm,flavor:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light',lang:'en',minZoom:9,maxZoom:18,maxDataZoom:14,attribution:'&copy; OpenStreetMap · Protomaps'}).addTo(map);
   }catch(e){console.error('벡터 지도 실패',e)}
 })();
 const layer=L.layerGroup().addTo(map);
@@ -240,8 +417,8 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 // 구글 지도 저장 목록 (2026-12-07에 읽음). [유형, 이름, 주소, 위도, 경도, 메모]
 const CATS={"식당":["🍽️","#D9534F"],"카페":["☕","#8B5E3C"],"빵집":["🥐","#C98A2B"],"바":["🍷","#8E3B6B"],"쇼핑":["🛍️","#2F6FB0"],"문화시설":["🏛️","#5B4BA0"],"명소·공원":["🌳","#2E8B57"],"마트":["🛒","#4A7C59"],"숙소":["🛏️","#6B665C"]};
 const SAVED=[
- {name:"Denmark (Teks)",sub:"코펜하겐 숙소 주변을 합친 목록",color:"#1F3A5F",on:1,places:[["문화시설", "Vue", "Kalvebod Brygge 57", 55.66262, 12.56297, ""], ["문화시설", "KAI - vandkulturhuset på Papirøen", "Papirøen 47", 55.6793, 12.59824, ""], ["명소·공원", "Paper Island", "Papirøen", 55.67917, 12.59839, ""], ["마트", "KFT Asian shop", "", 55.66843, 12.55903, ""], ["쇼핑", "Shrig Shop", "Tullinsgade 3", 55.67381, 12.55149, ""], ["카페", "Prolog Coffee Bar Meatpacking District", "Høkerboderne 16", 55.66829, 12.55753, ""], ["식당", "WokXpress Thai Restaurant at Vesterbrogade", "Vesterbrogade 55", 55.67233, 12.55458, ""], ["쇼핑", "Dansk Made for Rooms", "Istedgade 80", 55.6695, 12.55374, ""], ["쇼핑", "BOLIA", "Vesterbrogade 67", 55.67259, 12.55158, ""], ["쇼핑", "Dora", "Værnedamsvej 6", 55.67335, 12.55009, ""], ["쇼핑", "Monday Studio / Art Monday", "Matthæusgade 21", 55.66973, 12.55016, ""], ["바", "Ölstugan Tullen Vesterbro", "Vesterbrogade 55A", 55.67218, 12.55466, ""], ["식당", "Belanja", "Gl. Kongevej 33b", 55.67363, 12.55327, ""], ["식당", "Agostino Restaurant", "Vesterbrogade 13", 55.67317, 12.56051, ""], ["식당", "Misterbianco Pasta Bar", "Vesterbrogade 30", 55.67272, 12.557, ""], ["식당", "Börger", "Istedgade 103", 55.66785, 12.54928, ""], ["식당", "Smagsløget sandwiches", "Vesterbrogade 19", 55.673, 12.55961, ""], ["식당", "Cph Smash", "Slagterboderne 12", 55.66883, 12.55854, ""], ["빵집", "Lagkagehuset", "Værnedamsvej 1", 55.67289, 12.54988, ""], ["빵집", "Royal Bagel Istedgade", "Istedgade 40D", 55.67045, 12.55709, ""], ["빵집", "Better Bakery", "Helgolandsgade 10", 55.67201, 12.56114, ""], ["빵집", "Rug Bakery", "Tietgensgade 39", 55.67127, 12.56727, ""], ["빵집", "Hart", "Istedgade 61", 55.66906, 12.55324, ""], ["빵집", "Hart", "Høkerboderne 17", 55.66833, 12.55794, ""], ["카페", "Dutch Cheese and Juice", "Vesterbrogade 45", 55.6723, 12.55607, ""], ["카페", "ORSA", "Vesterbrogade 46", 55.67247, 12.55528, ""], ["카페", "Flan - Arts & Coffee", "Viktoriagade 6", 55.67215, 12.55735, ""], ["카페", "Kaffe", "Istedgade 90", 55.6691, 12.55271, ""], ["카페", "coffee minor", "Istedgade 58", 55.66994, 12.55546, ""], ["마트", "Føtex", "Vesterbrogade 74-76", 55.67283, 12.55145, ""], ["마트", "Brugsen", "Vesterbrogade 46", 55.67247, 12.55539, ""], ["마트", "Netto", "Vesterbrogade 8", 55.67383, 12.56122, ""], ["마트", "Lidl", "Vesterbrogade 25", 55.67297, 12.55928, ""], ["마트", "Ume Asian Supermarket-Kødbyen", "Flæsketorvet 42", 55.66733, 12.55843, ""], ["마트", "SuperBrugsen", "Halmtorvet 25", 55.66876, 12.5577, ""], ["쇼핑", "Posterland", "Gothersgade 45", 55.68249, 12.58101, ""], ["쇼핑", "Studio Arhoj", "Skindergade 7", 55.68058, 12.5758, ""], ["쇼핑", "The LEGO® Store Tivoli Gardens", "Tivoli", 55.67486, 12.56616, ""], ["쇼핑", "The LEGO® Store Copenhagen", "Vimmelskaftet 37", 55.67855, 12.5759, ""], ["식당", "Smørrebrødskælderen", "Store Kongensgade 59G", 55.68438, 12.58758, ""], ["식당", "TorvehallerneKBH", "Frederiksborggade 21", 55.68378, 12.56893, ""], ["문화시설", "덴마크 왕립도서관", "Søren Kierkegaards Pl. 1", 55.6734, 12.58266, ""], ["쇼핑", "HAY House", "Østergade 61", 55.67898, 12.58013, ""], ["쇼핑", "Illums Bolighus", "Amagertorv 10", 55.67887, 12.57863, ""], ["명소·공원", "Strøget", "", 55.67867, 12.57744, ""], ["식당", "Det Lille Apotek ristorante", "Store Kannikestræde 15", 55.68035, 12.57457, ""], ["식당", "SSAM Korean Food Bar", "", 55.67262, 12.56204, ""], ["식당", "코판", "", 55.68448, 12.57135, "ㄱ당"], ["문화시설", "Designmuseum Danmark", "Bredgade 68", 55.68643, 12.59361, ""], ["문화시설", "글립토테크 미술관", "Dantes Plads 7", 55.67298, 12.57254, ""], ["쇼핑", "House of Finn Juhl", "Gothersgade 9", 55.68158, 12.5845, ""], ["쇼핑", "Rethink CPH", "Rosendalsgade 16", 55.69839, 12.58047, ""], ["문화시설", "로젠보르크 성", "Øster Voldgade 4A", 55.68583, 12.57727, ""], ["명소·공원", "카스텔레 요새", "Kastellet 1", 55.69138, 12.5943, ""], ["문화시설", "Grundtvigs Kirke", "På Bjerget 14B", 55.71663, 12.53401, ""], ["문화시설", "루이지애나 근대미술관", "Gl Strandvej 13, Humlebæk", 55.96955, 12.54278, ""], ["바", "BRUS", "Guldbergsgade 29", 55.69215, 12.55615, ""], ["식당", "Hot Kotyr", "Nørrebrogade 76", 55.69154, 12.55334, ""], ["빵집", "Juno the bakery", "Århusgade 48", 55.70618, 12.58182, ""], ["빵집", "Lille Bakery", "Refshalevej 213B", 55.69005, 12.61333, ""], ["문화시설", "크리스티안보르 궁전", "Prins Jørgens Gård 5", 55.67632, 12.58033, ""], ["명소·공원", "Nyhavn", "", 55.67979, 12.59071, ""], ["명소·공원", "티볼리 공원", "Vesterbrogade 3", 55.67366, 12.56823, ""], ["명소·공원", "Stevns Klint", "4660 Store Heddinge", 55.3, 12.45, ""]]},
- {name:"Denmark (GOYU)",sub:"",color:"#D9822B",on:1,places:[["명소·공원", "Ribersborgs open-air bath", "Limhamnsvägen, Malmö (스웨덴)", 55.60489, 12.96573, ""], ["문화시설", "레고 하우스", "Ole Kirks Plads 1, Billund", 55.73069, 9.11494, ""], ["명소·공원", "빌룬", "Billund", 55.72845, 9.11237, ""], ["식당", "OURI", "Sankt Peders Stræde 24a", 55.67902, 12.56816, ""], ["식당", "SOLÈNE", "Århusgade 1", 55.70607, 12.57817, ""], ["식당", "Denps Copenhagen", "Store Kongensgade 48", 55.68323, 12.58696, ""], ["바", "Vinfar Bistro & Vinhandel", "Strandlodsvej 42", 55.66447, 12.62207, ""], ["문화시설", "J.F. Willumsen Museum", "Jenriksvej 4, Frederikssund", 55.84495, 12.05059, ""], ["식당", "Restaurant Nögen København", "Linnésgade 14", 55.68338, 12.57002, ""], ["쇼핑", "The AIAYU Store Østerbro", "Østerbrogade 60", 55.69806, 12.57905, ""], ["쇼핑", "Gentofte loppemarked", "Bregnegårdsvej 2", 55.7514, 12.57315, ""], ["식당", "Restaurant Møntergade", "Møntergade 19", 55.68221, 12.57984, ""], ["쇼핑", "DISTANCE RUNNING STORE", "Gl. Kongevej 47", 55.6742, 12.55077, ""], ["식당", "Angmas", "Jagtvej 129", 55.69761, 12.55229, ""], ["쇼핑", "Saturday Loppemarked", "Frederiksberg Bredegade", 55.67857, 12.53001, ""], ["쇼핑", "CARO Editions", "Borgergade 17B", 55.6844, 12.58537, ""], ["쇼핑", "Another nué", "Krystalgade 3", 55.6811, 12.57449, ""], ["쇼핑", "Noma Projects Shop", "Refshalevej 96", 55.6833, 12.61057, ""], ["바", "Kjær & Sommerfeldt - Vinhandel & vinbar", "Gammel Mønt 4", 55.68109, 12.5817, ""], ["식당", "Kasada", "Strandlodsvej 11e", 55.66584, 12.62145, ""], ["쇼핑", "Kofoeds Skoles Butikker", "Nyrnberggade 1", 55.667, 12.61762, ""], ["카페", "Paludan Bog & Café", "Fiolstræde 10", 55.68037, 12.57326, ""], ["빵집", "Andersen Bakery", "Ørestads Blvd. 49A", 55.63666, 12.58288, ""], ["빵집", "Sinne gas bageri", "Ryesgade 63", 55.69456, 12.57058, ""], ["쇼핑", "CABIN", "Store Kongensgade 32", 55.68247, 12.58638, ""], ["바", "Baryl", "Århusgade 78", 55.70631, 12.58357, ""], ["식당", "Olise", "Vesterbrogade 41", 55.67237, 12.55658, ""], ["카페", "Ø12 Coffee & Eatery", "Silkegade 1", 55.67993, 12.5795, ""], ["식당", "Vækst", "Sankt Peders Stræde 34", 55.67882, 12.56715, ""], ["식당", "Ambra", "Store Kongensgade 59", 55.68426, 12.58748, ""], ["빵집", "Skt. Peders Bageri", "Sankt Peders Stræde 29", 55.67914, 12.56921, ""], ["빵집", "Reinh. van Hauen", "Store Kongensgade 45", 55.68328, 12.58668, ""], ["식당", "Selma", "Rømersgade 20", 55.68467, 12.56984, ""], ["카페", "Dallas Coffee", "Slagelsegade 2", 55.69811, 12.57919, ""], ["카페", "Dallas, København", "Victor Borges Pl. 8", 55.70173, 12.58089, ""], ["빵집", "Reinh. van Hauen", "Nordre Frihavnsgade 5", 55.7001, 12.57827, ""], ["식당", "ARK", "Nørre Farimagsgade 63", 55.68526, 12.56838, ""], ["식당", "The Olive Kitchen & Bar", "Nørregade 22", 55.68122, 12.57134, ""], ["식당", "Restaurant Abigail", "Nørregade 45", 55.67585, 12.56573, ""], ["쇼핑", "Dora", "Værnedamsvej 6", 55.67335, 12.55009, ""], ["식당", "Tadaima", "Silkegade 11", 55.68008, 12.5801, ""], ["쇼핑", "Dansk Made for Rooms", "Istedgade 80", 55.6695, 12.55374, ""], ["식당", "Hot Kotyr", "Nørrebrogade 76", 55.69154, 12.55334, ""], ["식당", "Beau Marché", "Ny Østergade 32", 55.68205, 12.58145, ""], ["식당", "Esmée", "Kongens Nytorv 8", 55.68129, 12.58631, ""], ["식당", "Broens Street Food", "Strandgade 95", 55.67788, 12.59681, ""], ["식당", "Kismet", "Adelgade 16", 55.68354, 12.58357, ""], ["쇼핑", "Friis-Holm Chokolade", "Kattingevej 18, Roskilde", 55.66831, 11.98629, ""], ["식당", "King Hans Cellar", "Vingårdstræde 6", 55.67877, 12.58414, ""], ["쇼핑", "Trine Tuxen Jewelry", "Elmegade 5", 55.68964, 12.55793, ""], ["쇼핑", "The AIAYU Store Frederiksberg", "Gl. Kongevej 80", 55.67458, 12.55042, ""], ["문화시설", "Thorvaldsens Museum", "Bertel Thorvaldsens Plads 2", 55.67655, 12.57827, ""], ["명소·공원", "Amager Fælled", "Artillerivej 73B", 55.65228, 12.57739, ""], ["문화시설", "Cisterns in Søndermarken", "Roskildevej 25A", 55.66954, 12.5242, ""], ["빵집", "Kong Hans Bakery", "Øster Farimagsgade 18", 55.69069, 12.5758, ""], ["식당", "Restaurant JATAK", "Rantzausgade 39", 55.68705, 12.54797, ""], ["문화시설", "Den Blå Planet", "Jacob Fortlingsvej 1", 55.63798, 12.65648, ""], ["쇼핑", "YES.COLLECT", "Fridtjof Nansens Pl. 2", 55.69624, 12.5908, "인스타로 오픈 날짜 확인 후 방문"], ["문화시설", "Museum Wegner", "Sønderlandevej 11, Tønder", 54.92881, 8.88268, ""], ["식당", "Sankt Annæ", "Sankt Annæ Pl. 12", 55.68141, 12.59125, ""], ["바", "The Roe Bar", "Vognmagergade 9", 55.68225, 12.57847, ""], ["카페", "Format Café", "Bredgade 68", 55.6868, 12.59312, ""], ["식당", "Fishmarket", "Hovedvagtsgade 2", 55.68091, 12.58441, ""], ["명소·공원", "Studio 41 Pilates", "Vesterbrogade 41E", 55.67236, 12.55636, ""], ["숙소", "Kaj Hotel", "Danneskiold-Samsøes Allé", 55.68335, 12.60618, ""], ["쇼핑", "LOUISE ROE", "Vognmagergade 9", 55.68248, 12.57811, ""], ["문화시설", "Bagsværd Kirke", "Taxvej 16, Bagsværd", 55.76184, 12.44404, ""], ["쇼핑", "Galleri Sonja", "Storegade 1, Allinge (보른홀름)", 55.27541, 14.80244, ""], ["식당", "Birrot", "Klareboderne 12", 55.68104, 12.57858, ""], ["문화시설", "Carlsberg Brewery Tours", "Gamle Carlsberg Vej 11", 55.66463, 12.53027, ""], ["식당", "Sporvejen", "Gråbrødretorv 17", 55.67947, 12.57567, ""], ["식당", "Fjora", "Krystalgade 22", 55.68068, 12.57166, ""], ["명소·공원", "CopenHill", "Vindmøllevej 6", 55.6846, 12.62003, ""], ["문화시설", "8 House", "Richard Mortensens Vej", 55.6176, 12.57174, ""], ["식당", "Carmen Copenhagen", "Larsbjørnsstræde 5", 55.67798, 12.56972, ""], ["숙소", "Hotel Bella Grande", "Vester Voldgade 23", 55.67752, 12.56758, ""], ["식당", "Palazzo Diner", "Axeltorv 6", 55.67636, 12.5644, ""], ["쇼핑", "Cecilie Bahnsen Boutique", "Store Strandstræde 19", 55.68129, 12.58901, ""], ["식당", "Geranium", "Per Henrik Lings Allé 4", 55.70375, 12.57219, ""], ["숙소", "호텔 알렉산드라", "H. C. Andersens Blvd. 8", 55.67703, 12.56608, ""], ["쇼핑", "Poul Stig", "Gl. Kongevej 87", 55.67455, 12.54926, ""], ["식당", "Delphine", "Vesterbrogade 40", 55.67251, 12.55582, ""], ["쇼핑", "Poul Stig Briller", "Østergade 24", 55.67995, 12.58298, ""], ["쇼핑", "Klassik", "Bredgade 3", 55.68131, 12.5876, ""], ["쇼핑", "Carl Hansen & Søn Flagship Store", "Bredgade 33", 55.68239, 12.58852, ""], ["쇼핑", "Louis Poulsen", "Kuglegårdsvej 19-23", 55.67886, 12.60107, ""], ["쇼핑", "Flos Scandinavia", "Kuglegårdsvej 13", 55.67918, 12.60072, ""], ["식당", "Kadeau København", "Wildersgade 10B", 55.67229, 12.58898, ""], ["식당", "Fabro", "Borgergade 134", 55.68661, 12.5878, ""], ["식당", "Cantina", "Borgergade 2", 55.68235, 12.58426, ""], ["식당", "Lille Petra", "Kronprinsessegade 4", 55.68287, 12.58113, ""], ["바", "Bevi Bevi", "Oehlenschlægersgade 53", 55.66799, 12.55018, ""], ["바", "ÅBEN Brewery, Tank Bar & Restaurant", "Slagtehusgade 15", 55.66825, 12.56157, ""], ["식당", "Bruno og Joel", "Store Strandstræde 9", 55.68108, 12.58832, ""], ["빵집", "H.U.G Bageri", "Øster Farimagsgade 20", 55.69083, 12.57594, ""], ["식당", "Gasoline Grill", "Landgreven 10", 55.68324, 12.58515, ""], ["식당", "Dandelion Burger", "Store Kongensgade 70", 55.68444, 12.58802, ""], ["바", "Ølhaven", "Gothersgade 8L", 55.68211, 12.58515, ""], ["문화시설", "Niels Brocks Gade 1", "Niels Brocks Gade 1", 55.67246, 12.57346, "국립음악원개조"], ["식당", "Restaurant Calma", "Jægersborggade 34", 55.69296, 12.54379, ""], ["명소·공원", "Sankt Pauls Gade 3", "Sankt Pauls Gade 3", 55.68682, 12.58926, ""], ["식당", "Ipsen & Co", "Gl. Kongevej 108", 55.67601, 12.54385, ""], ["문화시설", "Grundtvigs Kirke", "På Bjerget 14B", 55.71663, 12.53401, ""], ["빵집", "Pasteelo", "Frederiksborggade 31", 55.68512, 12.56742, ""], ["바", "ÅBEN Nordhavn", "Århusgade 122", 55.70724, 12.59252, ""], ["식당", "Mo Christianshavn", "Torvegade 26", 55.67315, 12.58963, ""], ["숙소", "Hotel Petra", "Dronningens Tværgade 45", 55.68456, 12.58341, ""], ["식당", "Amalie", "Amaliegade 11", 55.68281, 12.59196, ""], ["숙소", "Dahei Apartment Hotel", "Nyrnberggade 23H", 55.66509, 12.61914, ""], ["숙소", "Bob W Østerbro Copenhagen", "Teglværksgade 31", 55.70761, 12.55869, ""], ["쇼핑", "Vitra Showroom Copenhagen", "Klubiensvej 22", 55.70911, 12.60276, ""], ["쇼핑", "Dansk Møbelkunst Gallery", "Aldersrogade 6C", 55.70691, 12.56105, ""], ["쇼핑", "Design By Us", "Rentemestervej 43", 55.70676, 12.52731, ""], ["쇼핑", "Snowdrops Copenhagen", "Skagerrakvej 8", 55.71546, 12.60911, ""], ["식당", "Lille Fugl", "Gammel Strand 48", 55.6776, 12.57766, ""], ["카페", "Cafe Niko", "Papirøen 81", 55.67844, 12.5984, ""], ["식당", "Pico", "Grønnegade 36", 55.68145, 12.58352, ""], ["쇼핑", "MKDT Studio Boutique", "Store Strandstræde 9", 55.68106, 12.58825, ""], ["카페", "Original Coffee", "Sortedam Dossering 9", 55.68819, 12.56339, ""], ["쇼핑", "Flindt & Ørsted", "Nørre Farimagsgade 6", 55.6825, 12.56622, ""], ["카페", "Kaf", "Birkegade 21", 55.6908, 12.55797, ""], ["카페", "20 Grams - Specialty Coffee Shop", "Rosengården 13", 55.68228, 12.57236, ""], ["쇼핑", "Lokal ApS.", "Sønder Blvd. 59", 55.66608, 12.55201, ""], ["카페", "ORSA", "Vesterbrogade 46", 55.67247, 12.55528, ""], ["쇼핑", "Palette26", "Hyskenstræde 9", 55.67798, 12.57688, ""], ["쇼핑", "Wilén Store Nørrebro", "Nørrebrogade 106", 55.69325, 12.5509, ""], ["쇼핑", "Wilén Store København K", "Hyskenstræde 16", 55.67791, 12.57658, ""], ["쇼핑", "Colorful Standard", "Kronprinsensgade 6", 55.68061, 12.57916, ""], ["쇼핑", "Skall", "Store Strandstræde 21", 55.68127, 12.58912, ""], ["쇼핑", "Seks", "Krystalgade 6", 55.68124, 12.5744, ""], ["식당", "Barr", "Strandgade 93", 55.67782, 12.5963, ""], ["식당", "Ibens Smørrebrød", "Store Kongensgade 116A", 55.68757, 12.59035, ""], ["카페", "La Cabra", "Møntergade 3A", 55.68159, 12.57904, ""], ["식당", "Bar Amore", "Gl. Kongevej 74D", 55.67425, 12.55178, ""], ["식당", "Donna Restaurant", "Vester Voldgade 25", 55.67741, 12.56786, ""], ["식당", "Bar MORO", "Blegdamsvej 36", 55.69306, 12.56565, ""], ["식당", "LAMAR", "Gl. Kongevej 27", 55.67354, 12.55544, ""], ["식당", "Riviera", "Nansensgade 64", 55.68358, 12.56534, ""], ["식당", "Villette", "Fælledvej 12", 55.68916, 12.5603, ""], ["바", "Pompette", "Møllegade 3", 55.69051, 12.55534, ""], ["쇼핑", "Bintagged", "Frederiksborggade 54", 55.68601, 12.56598, ""], ["명소·공원", "Ørstedsparken", "Nørre Voldgade 1", 55.68101, 12.56695, ""], ["쇼핑", "Antikvariat", "Alhambravej 22", 55.67534, 12.54501, ""], ["쇼핑", "The Porcelain Cellar", "Læderstræde 11", 55.67804, 12.578, ""], ["식당", "Restaurant Odette", "Kompagnistræde 18", 55.67719, 12.57547, ""], ["식당", "Restaurant Koan", "Langeliniekaj 5", 55.69556, 12.59993, ""], ["바", "Apéro", "Gammel Mønt 41", 55.68185, 12.57975, ""], ["쇼핑", "The Apartment", "Overgaden Neden Vandet 33", 55.6732, 12.5914, ""], ["쇼핑", "The Audo", "Århusgade 130", 55.70751, 12.59438, ""], ["쇼핑", "Helle Mardahl Studio", "Bredgade 17", 55.68166, 12.58781, ""], ["식당", "Wild horses", "Borgbjergsvej 1", 55.65246, 12.53885, ""], ["빵집", "Bageriet Benji", "Fælledvej 23", 55.70388, 12.54179, ""], ["식당", "Rondo", "Sjællandsgade 7", 55.69323, 12.55221, ""], ["카페", "Alice Ice Cream & Coffee", "Markmandsgade 1", 55.66841, 12.59706, ""], ["빵집", "Ard Bakery", "Peter Bangs Vej 95", 55.67846, 12.50171, ""], ["식당", "Lido", "Vester Voldgade 104", 55.6723, 12.57707, ""], ["식당", "Dzidra", "Baldersgade 8", 55.69831, 12.54402, ""], ["식당", "BeitSalma", "Fælledvej 13", 55.6894, 12.56005, ""], ["식당", "Flere Fugle", "Rentemestervej 57", 55.70739, 12.5247, ""], ["카페", "Kafeteria SMK", "Sølvgade 48-50", 55.68904, 12.57903, ""], ["식당", "Norr", "Pilestræde 36", 55.68091, 12.58039, ""], ["식당", "Miio", "Kronprinsensgade 12", 55.68071, 12.57968, ""], ["쇼핑", "B&W Market", "Refshalevej 171B", 55.69278, 12.61261, ""], ["쇼핑", "Funky Junky Warehouse", "Refshalevej 163", 55.69238, 12.61236, ""], ["식당", "Wulff & Konstali - Nordhavn", "Århusgade 130", 55.70754, 12.59444, ""], ["식당", "Reffen - Copenhagen Street Food", "Refshalevej 167", 55.69363, 12.60823, ""], ["쇼핑", "Normann Copenhagen", "Niels Hemmingsens Gade 12", 55.67948, 12.57754, ""], ["식당", "La Banchina", "Refshalevej 141", 55.6893, 12.61093, ""], ["명소·공원", "Operaparken", "Ekvipagemestervej 18", 55.68091, 12.60056, ""], ["식당", "Kanalhuset", "Overgaden Oven Vandet 62A", 55.67446, 12.59476, ""], ["쇼핑", "Stilleben No. 22", "Frederiksborggade 22", 55.68231, 12.58105, ""], ["식당", "Grocery", "Elmegade 21", 55.69019, 12.55917, ""], ["숙소", "Hotel Nora Copenhagen", "Nørrebrogade 18B", 55.68806, 12.56052, ""], ["명소·공원", "Tivoli 정원", "Vesterbrogade 3", 55.67366, 12.56823, ""], ["식당", "La Table d'Eglantine", "Kompagnistræde 37", 55.67652, 12.57412, ""], ["식당", "Admiralgade 26", "Admiralgade 26", 55.67763, 12.58213, ""], ["바", "Bar Mikkeller", "Viktoriagade 8", 55.67191, 12.55754, ""], ["식당", "Ramen to Bíiru Nørrebro", "Griffenfeldsgade 28", 55.68786, 12.55404, ""], ["식당", "Pizzeria C´ho Fame", "Larsbjørnsstræde 7", 55.6781, 12.56962, ""], ["식당", "Lagune", "Krystalgade 14-16", 55.68097, 12.57319, ""], ["쇼핑", "Time's Up Vintage", "Krystalgade 4", 55.68128, 12.57462, ""], ["쇼핑", "Baum und Pferdgarten", "Vognmagergade 2", 55.68224, 12.57938, ""], ["쇼핑", "BEAT København V", "Enghave Pl. 13", 55.66684, 12.5458, ""], ["쇼핑", "Henrik Vibskov - Archive Boutique", "J. C. Jacobsens Gade 26", 55.66607, 12.5321, ""], ["쇼핑", "by Adelborg", "Bryggernes Plads 22", 55.66626, 12.53167, ""], ["쇼핑", "Sound Station", "Gl. Kongevej 94", 55.6753, 12.54688, ""], ["쇼핑", "Fredericia Furniture", "Løvstræde 1", 55.68041, 12.57718, ""], ["쇼핑", "Copenhagen Fleamarket", "Israels Plads", 55.68346, 12.56856, ""], ["쇼핑", "Artikel København", "", 55.67378, 12.55266, ""], ["식당", "Tivolihallen", "Vester Voldgade 91", 55.6746, 12.57312, ""], ["쇼핑", "Søstrene Grene", "Kultorvet 2", 55.68247, 12.57464, ""], ["쇼핑", "Søstrene Grene", "Amagertorv 24", 55.67872, 12.57621, ""], ["쇼핑", "Illums Bolighus", "Amagertorv 10", 55.67887, 12.57863, ""], ["쇼핑", "Norrlyst", "Kompagnistræde 8", 55.67762, 12.57632, ""], ["식당", "Carls Køkken", "Store Kongensgade 59G", 55.68438, 12.58762, ""], ["문화시설", "Amalienborg", "Amalienborg Slotsplads", 55.68406, 12.59302, ""], ["카페", "Original Coffee Illum Rooftop", "Østergade 60", 55.67909, 12.57987, ""], ["쇼핑", "Henrik Vibskov Boutique", "Gammel Mønt 14", 55.68201, 12.57998, ""], ["쇼핑", "Posterland", "Gothersgade 45", 55.68249, 12.58102, ""], ["숙소", "Zoku Copenhagen", "Amagerfælledvej 108", 55.65665, 12.59175, ""], ["쇼핑", "Østerlandsk Thehus", "Nørre Voldgade 9", 55.68289, 12.57047, ""], ["식당", "Høst", "Nørre Farimagsgade 41", 55.68335, 12.56615, ""], ["식당", "KOPAN STREET", "Nørregade 2", 55.67863, 12.57235, ""], ["카페", "Sonny", "Rådhusstræde 5", 55.67696, 12.57426, ""], ["문화시설", "Arken", "Skovvej 100, Ishøj", 55.60618, 12.38763, ""], ["쇼핑", "Summerbird", "Torvehallerne Hal 2", 55.68359, 12.56977, ""], ["빵집", "Rug Bakery", "Tietgensgade 39", 55.67127, 12.56727, ""], ["문화시설", "Arne Jacobsen gas station and ice cream parlor", "Kystvejen 24", 55.76324, 12.59948, ""], ["문화시설", "Jacobsen’s Bellavista Estate", "Strandvejen 419", 55.77606, 12.59107, ""], ["문화시설", "Arne Jacobsen’s own house in Klampenborg", "Strandvejen 413", 55.77448, 12.59155, ""], ["식당", "Gasoline Grill", "Niels Hemmingsens Gade 20A", 55.67956, 12.57738, ""], ["쇼핑", "CHAMOI Vintage Store", "Elmegade 2", 55.68938, 12.55806, ""], ["바", "BRUS", "Guldbergsgade 29", 55.69215, 12.55615, ""], ["명소·공원", "Bellevue Strand", "Klampenborg", 55.77879, 12.59239, ""], ["명소·공원", "Bakken", "Dyrehavsbakken 207", 55.77469, 12.57727, ""], ["빵집", "Skipper Bageri", "Østerbrogade 103", 55.70963, 12.57724, ""], ["빵집", "Juno the bakery", "Århusgade 48", 55.70618, 12.58182, ""], ["식당", "Amator", "Nordre Frihavnsgade 7", 55.70019, 12.57842, ""], ["명소·공원", "코펜하겐 식물원", "Gothersgade 128", 55.6849, 12.57339, ""], ["식당", "Poulette", "Møllegade 1", 55.69049, 12.55529, ""], ["식당", "Notre Dame", "Nørregade 7", 55.67877, 12.57201, ""], ["카페", "La Glace", "Skoubogade 3", 55.67859, 12.57358, ""], ["문화시설", "덴마크 왕립도서관", "Søren Kierkegaards Pl. 1", 55.6734, 12.58266, ""], ["식당", "Melo", "Peder Hvitfeldts Stræde 17", 55.68214, 12.57346, ""], ["바", "Bar Vitrine", "Møntergade 5", 55.68196, 12.57946, ""], ["식당", "AF Agger", "Gammel Mønt 25", 55.68148, 12.58065, ""], ["문화시설", "Wood Wood Museum", "Frederiksborggade 54", 55.68605, 12.56586, ""], ["숙소", "Hotel Rye", "Ryesgade 115", 55.69773, 12.57636, ""], ["쇼핑", "O-S-V. Secondhand Fashion", "Peder Hvitfeldts Stræde 4", 55.68136, 12.57427, ""], ["쇼핑", "Lego Store Copenhagen", "Vimmelskaftet 37", 55.67855, 12.5759, ""], ["바", "Apollo Bar", "Nyhavn 2", 55.68002, 12.58832, ""], ["쇼핑", "HGBB STUDIO", "Gl. Kongevej 91c", 55.67472, 12.54849, ""], ["쇼핑", "LopGun", "Vesterbrogade 88", 55.67247, 12.54885, ""], ["카페", "Darcy’s Kaffe", "Rantzausgade 2", 55.68532, 12.55329, ""], ["쇼핑", "LIÉ STUDIO", "Vognmagergade 9", 55.68234, 12.57858, ""], ["쇼핑", "Tekla Fabrics", "Vognmagergade 7a", 55.68219, 12.57888, ""], ["쇼핑", "House of Finn Juhl", "Gothersgade 9", 55.68158, 12.5845, ""], ["쇼핑", "Frama Studio Store", "Fredericiagade 57", 55.68693, 12.58606, ""], ["식당", "Bottega Barlie", "Fredericiagade 78", 55.68722, 12.58563, ""], ["식당", "studio x kitchen", "Dronningens Tværgade 52", 55.68469, 12.58358, ""], ["식당", "Diamond Slice", "Blågårdsgade 27", 55.68617, 12.55803, ""], ["카페", "Kompa'9", "Kompagnistræde 9", 55.67745, 12.57624, ""], ["식당", "Maduro", "Frederiksborggade 39", 55.68562, 12.56623, ""], ["바", "Veirhanen", "Ravnsborggade 7", 55.68853, 12.56174, ""], ["식당", "PRAG Nørrebro", "Nørrebrogade 45", 55.68899, 12.55751, ""], ["쇼핑", "Ferm Living", "Kuglegårdsvej 1", 55.67791, 12.60028, ""], ["빵집", "Hart", "Galionsvej 41", 55.67955, 12.60112, ""], ["빵집", "Lille Bakery", "Refshalevej 213B", 55.69005, 12.61333, ""], ["쇼핑", "Antik K", "Knabrostræde 13", 55.67746, 12.57503, ""], ["문화시설", "K-M Antik, Kunst", "Store Kongensgade 32", 55.6825, 12.58635, ""], ["쇼핑", "BUKA", "Store Kongensgade 18", 55.68194, 12.58587, ""], ["쇼핑", "Restorecph", "Skindergade 2", 55.67889, 12.57374, ""], ["쇼핑", "size?", "Købmagergade 47", 55.68093, 12.57652, ""], ["쇼핑", "Another Aspect", "Møntergade 3A", 55.68159, 12.57904, ""], ["쇼핑", "NAKED", "Store Regnegade 2", 55.68129, 12.58149, ""], ["쇼핑", "Boii Studios Kronprinsensgade", "Kronprinsensgade 5", 55.68063, 12.57887, ""], ["쇼핑", "A.C. Perchs Thehandel", "Kronprinsensgade 5", 55.68068, 12.57894, ""], ["식당", "The Midwestern Diner", "Kultorvet 15", 55.68254, 12.57364, ""], ["식당", "TorvehallerneKBH", "Frederiksborggade 21", 55.68378, 12.56893, ""], ["카페", "Atelier September", "Strandvejen 134", 55.74053, 12.57803, ""], ["카페", "Atelier September", "Århusgade 128D", 55.70738, 12.59332, ""], ["카페", "Atelier September", "Kronprinsessegade 62", 55.68739, 12.58493, ""], ["문화시설", "Christiansborg", "Prins Jørgens Gård 5", 55.67632, 12.58033, ""], ["카페", "H A N S Coffee", "Boldhusgade 6", 55.67742, 12.58184, ""], ["명소·공원", "Gammel Strand", "Gammel Strand 48", 55.67765, 12.57761, ""], ["빵집", "Hart", "Gammel Mønt 4", 55.68118, 12.58163, ""], ["빵집", "Hart", "Store Kongensgade 75", 55.68519, 12.58832, ""], ["식당", "Albatross & Venner", "Torvehallerne Hal 2", 55.68369, 12.56977, ""], ["카페", "Prolog Coffee Bar Randersgade", "Randersgade 45", 55.70517, 12.58062, ""], ["카페", "Prolog Coffee Bar Meatpacking District", "Høkerboderne 16", 55.66829, 12.55753, ""], ["문화시설", "Marmorkirken", "Frederiksgade 4", 55.68508, 12.58955, ""], ["쇼핑", "Royal Copenhagen Flagship Store", "Amagertorv 6", 55.67896, 12.57905, ""], ["문화시설", "Statens Museum for Kunst", "Sølvgade 48-50", 55.68881, 12.57833, ""], ["명소·공원", "Nyhavn", "Nyhavn", 55.67979, 12.59071, ""], ["문화시설", "Kunsthal Charlottenborg", "Nyhavn 2", 55.67989, 12.58826, ""], ["문화시설", "North Atlantic House", "Strandgade 91", 55.67768, 12.59663, ""], ["카페", "April Coffee Store & Showroom", "Pilestræde 39", 55.68106, 12.5795, ""], ["문화시설", "Hirschsprung Collection", "Stockholmsgade 20", 55.68999, 12.57739, ""], ["문화시설", "Copenhagen Contemporary", "Refshalevej 173A", 55.69354, 12.61357, ""], ["식당", "Noma", "Refshalevej 96", 55.68283, 12.61048, ""], ["문화시설", "Ny Carlsberg Glyptotek", "Dantes Plads 7", 55.67298, 12.57254, ""], ["빵집", "Bagt", "Borgergade 130", 55.68629, 12.58756, ""], ["문화시설", "Rosenborg Castle", "Øster Voldgade 4A", 55.6857, 12.57744, ""], ["카페", "Apotek 57", "Fredericiagade 57", 55.68699, 12.58579, ""], ["카페", "Andersen & Maillard", "Nørrebrogade 62", 55.69037, 12.5551, ""], ["카페", "Andersen & Maillard", "Ny Østergade 15", 55.68137, 12.58247, ""], ["명소·공원", "Søren Kierkegaard 동상", "Det Kongelige Biblioteks Have", 55.67451, 12.581, ""], ["쇼핑", "Studio Arhoj", "Skindergade 7", 55.68058, 12.5758, ""], ["쇼핑", "Krypt", "Elmegade 19", 55.6901, 12.5589, ""], ["문화시설", "Rundetårn", "Købmagergade 52A", 55.68135, 12.57573, ""], ["문화시설", "Louisiana Museum of Modern Art", "Gl Strandvej 13, Humlebæk", 55.96955, 12.54278, ""], ["문화시설", "Danish Architecture Centre", "Bryghuspladsen 10", 55.67229, 12.57893, ""], ["문화시설", "Designmuseum Danmark", "Bredgade 68", 55.68643, 12.59361, ""], ["문화시설", "Finn Juhl House", "Vilvordevej 110", 55.76695, 12.56298, ""], ["빵집", "Meyers Bageri", "Jægersborggade 9", 55.69186, 12.54496, ""], ["카페", "Emmerys", "Suhmsgade 2", 55.6823, 12.57666, ""], ["쇼핑", "Markers N Pens", "Jægersborggade 57", 55.69369, 12.54241, ""], ["카페", "Coffee Collective Torvehallerne", "Vendersgade 6D", 55.68357, 12.56947, ""], ["카페", "Democratic Coffee", "Krystalgade 15", 55.68086, 12.57346, ""], ["문화시설", "Copenhagen Main Library", "Krystalgade 15", 55.68091, 12.57367, ""], ["식당", "Venders Copenhagen", "Nørre Voldgade 11", 55.68313, 12.57071, ""], ["쇼핑", "HAY House", "Østergade 61", 55.67898, 12.58013, ""]]}
+ {name:"Denmark (Teks)",sub:"코펜하겐 숙소 주변을 합친 목록",color:"var(--chart-1)",on:1,places:[["문화시설", "Vue", "Kalvebod Brygge 57", 55.66262, 12.56297, ""], ["문화시설", "KAI - vandkulturhuset på Papirøen", "Papirøen 47", 55.6793, 12.59824, ""], ["명소·공원", "Paper Island", "Papirøen", 55.67917, 12.59839, ""], ["마트", "KFT Asian shop", "", 55.66843, 12.55903, ""], ["쇼핑", "Shrig Shop", "Tullinsgade 3", 55.67381, 12.55149, ""], ["카페", "Prolog Coffee Bar Meatpacking District", "Høkerboderne 16", 55.66829, 12.55753, ""], ["식당", "WokXpress Thai Restaurant at Vesterbrogade", "Vesterbrogade 55", 55.67233, 12.55458, ""], ["쇼핑", "Dansk Made for Rooms", "Istedgade 80", 55.6695, 12.55374, ""], ["쇼핑", "BOLIA", "Vesterbrogade 67", 55.67259, 12.55158, ""], ["쇼핑", "Dora", "Værnedamsvej 6", 55.67335, 12.55009, ""], ["쇼핑", "Monday Studio / Art Monday", "Matthæusgade 21", 55.66973, 12.55016, ""], ["바", "Ölstugan Tullen Vesterbro", "Vesterbrogade 55A", 55.67218, 12.55466, ""], ["식당", "Belanja", "Gl. Kongevej 33b", 55.67363, 12.55327, ""], ["식당", "Agostino Restaurant", "Vesterbrogade 13", 55.67317, 12.56051, ""], ["식당", "Misterbianco Pasta Bar", "Vesterbrogade 30", 55.67272, 12.557, ""], ["식당", "Börger", "Istedgade 103", 55.66785, 12.54928, ""], ["식당", "Smagsløget sandwiches", "Vesterbrogade 19", 55.673, 12.55961, ""], ["식당", "Cph Smash", "Slagterboderne 12", 55.66883, 12.55854, ""], ["빵집", "Lagkagehuset", "Værnedamsvej 1", 55.67289, 12.54988, ""], ["빵집", "Royal Bagel Istedgade", "Istedgade 40D", 55.67045, 12.55709, ""], ["빵집", "Better Bakery", "Helgolandsgade 10", 55.67201, 12.56114, ""], ["빵집", "Rug Bakery", "Tietgensgade 39", 55.67127, 12.56727, ""], ["빵집", "Hart", "Istedgade 61", 55.66906, 12.55324, ""], ["빵집", "Hart", "Høkerboderne 17", 55.66833, 12.55794, ""], ["카페", "Dutch Cheese and Juice", "Vesterbrogade 45", 55.6723, 12.55607, ""], ["카페", "ORSA", "Vesterbrogade 46", 55.67247, 12.55528, ""], ["카페", "Flan - Arts & Coffee", "Viktoriagade 6", 55.67215, 12.55735, ""], ["카페", "Kaffe", "Istedgade 90", 55.6691, 12.55271, ""], ["카페", "coffee minor", "Istedgade 58", 55.66994, 12.55546, ""], ["마트", "Føtex", "Vesterbrogade 74-76", 55.67283, 12.55145, ""], ["마트", "Brugsen", "Vesterbrogade 46", 55.67247, 12.55539, ""], ["마트", "Netto", "Vesterbrogade 8", 55.67383, 12.56122, ""], ["마트", "Lidl", "Vesterbrogade 25", 55.67297, 12.55928, ""], ["마트", "Ume Asian Supermarket-Kødbyen", "Flæsketorvet 42", 55.66733, 12.55843, ""], ["마트", "SuperBrugsen", "Halmtorvet 25", 55.66876, 12.5577, ""], ["쇼핑", "Posterland", "Gothersgade 45", 55.68249, 12.58101, ""], ["쇼핑", "Studio Arhoj", "Skindergade 7", 55.68058, 12.5758, ""], ["쇼핑", "The LEGO® Store Tivoli Gardens", "Tivoli", 55.67486, 12.56616, ""], ["쇼핑", "The LEGO® Store Copenhagen", "Vimmelskaftet 37", 55.67855, 12.5759, ""], ["식당", "Smørrebrødskælderen", "Store Kongensgade 59G", 55.68438, 12.58758, ""], ["식당", "TorvehallerneKBH", "Frederiksborggade 21", 55.68378, 12.56893, ""], ["문화시설", "덴마크 왕립도서관", "Søren Kierkegaards Pl. 1", 55.6734, 12.58266, ""], ["쇼핑", "HAY House", "Østergade 61", 55.67898, 12.58013, ""], ["쇼핑", "Illums Bolighus", "Amagertorv 10", 55.67887, 12.57863, ""], ["명소·공원", "Strøget", "", 55.67867, 12.57744, ""], ["식당", "Det Lille Apotek ristorante", "Store Kannikestræde 15", 55.68035, 12.57457, ""], ["식당", "SSAM Korean Food Bar", "", 55.67262, 12.56204, ""], ["식당", "코판", "", 55.68448, 12.57135, "ㄱ당"], ["문화시설", "Designmuseum Danmark", "Bredgade 68", 55.68643, 12.59361, ""], ["문화시설", "글립토테크 미술관", "Dantes Plads 7", 55.67298, 12.57254, ""], ["쇼핑", "House of Finn Juhl", "Gothersgade 9", 55.68158, 12.5845, ""], ["쇼핑", "Rethink CPH", "Rosendalsgade 16", 55.69839, 12.58047, ""], ["문화시설", "로젠보르크 성", "Øster Voldgade 4A", 55.68583, 12.57727, ""], ["명소·공원", "카스텔레 요새", "Kastellet 1", 55.69138, 12.5943, ""], ["문화시설", "Grundtvigs Kirke", "På Bjerget 14B", 55.71663, 12.53401, ""], ["문화시설", "루이지애나 근대미술관", "Gl Strandvej 13, Humlebæk", 55.96955, 12.54278, ""], ["바", "BRUS", "Guldbergsgade 29", 55.69215, 12.55615, ""], ["식당", "Hot Kotyr", "Nørrebrogade 76", 55.69154, 12.55334, ""], ["빵집", "Juno the bakery", "Århusgade 48", 55.70618, 12.58182, ""], ["빵집", "Lille Bakery", "Refshalevej 213B", 55.69005, 12.61333, ""], ["문화시설", "크리스티안보르 궁전", "Prins Jørgens Gård 5", 55.67632, 12.58033, ""], ["명소·공원", "Nyhavn", "", 55.67979, 12.59071, ""], ["명소·공원", "티볼리 공원", "Vesterbrogade 3", 55.67366, 12.56823, ""], ["명소·공원", "Stevns Klint", "4660 Store Heddinge", 55.3, 12.45, ""]]},
+ {name:"Denmark (GOYU)",sub:"",color:"var(--chart-2)",on:1,places:[["명소·공원", "Ribersborgs open-air bath", "Limhamnsvägen, Malmö (스웨덴)", 55.60489, 12.96573, ""], ["문화시설", "레고 하우스", "Ole Kirks Plads 1, Billund", 55.73069, 9.11494, ""], ["명소·공원", "빌룬", "Billund", 55.72845, 9.11237, ""], ["식당", "OURI", "Sankt Peders Stræde 24a", 55.67902, 12.56816, ""], ["식당", "SOLÈNE", "Århusgade 1", 55.70607, 12.57817, ""], ["식당", "Denps Copenhagen", "Store Kongensgade 48", 55.68323, 12.58696, ""], ["바", "Vinfar Bistro & Vinhandel", "Strandlodsvej 42", 55.66447, 12.62207, ""], ["문화시설", "J.F. Willumsen Museum", "Jenriksvej 4, Frederikssund", 55.84495, 12.05059, ""], ["식당", "Restaurant Nögen København", "Linnésgade 14", 55.68338, 12.57002, ""], ["쇼핑", "The AIAYU Store Østerbro", "Østerbrogade 60", 55.69806, 12.57905, ""], ["쇼핑", "Gentofte loppemarked", "Bregnegårdsvej 2", 55.7514, 12.57315, ""], ["식당", "Restaurant Møntergade", "Møntergade 19", 55.68221, 12.57984, ""], ["쇼핑", "DISTANCE RUNNING STORE", "Gl. Kongevej 47", 55.6742, 12.55077, ""], ["식당", "Angmas", "Jagtvej 129", 55.69761, 12.55229, ""], ["쇼핑", "Saturday Loppemarked", "Frederiksberg Bredegade", 55.67857, 12.53001, ""], ["쇼핑", "CARO Editions", "Borgergade 17B", 55.6844, 12.58537, ""], ["쇼핑", "Another nué", "Krystalgade 3", 55.6811, 12.57449, ""], ["쇼핑", "Noma Projects Shop", "Refshalevej 96", 55.6833, 12.61057, ""], ["바", "Kjær & Sommerfeldt - Vinhandel & vinbar", "Gammel Mønt 4", 55.68109, 12.5817, ""], ["식당", "Kasada", "Strandlodsvej 11e", 55.66584, 12.62145, ""], ["쇼핑", "Kofoeds Skoles Butikker", "Nyrnberggade 1", 55.667, 12.61762, ""], ["카페", "Paludan Bog & Café", "Fiolstræde 10", 55.68037, 12.57326, ""], ["빵집", "Andersen Bakery", "Ørestads Blvd. 49A", 55.63666, 12.58288, ""], ["빵집", "Sinne gas bageri", "Ryesgade 63", 55.69456, 12.57058, ""], ["쇼핑", "CABIN", "Store Kongensgade 32", 55.68247, 12.58638, ""], ["바", "Baryl", "Århusgade 78", 55.70631, 12.58357, ""], ["식당", "Olise", "Vesterbrogade 41", 55.67237, 12.55658, ""], ["카페", "Ø12 Coffee & Eatery", "Silkegade 1", 55.67993, 12.5795, ""], ["식당", "Vækst", "Sankt Peders Stræde 34", 55.67882, 12.56715, ""], ["식당", "Ambra", "Store Kongensgade 59", 55.68426, 12.58748, ""], ["빵집", "Skt. Peders Bageri", "Sankt Peders Stræde 29", 55.67914, 12.56921, ""], ["빵집", "Reinh. van Hauen", "Store Kongensgade 45", 55.68328, 12.58668, ""], ["식당", "Selma", "Rømersgade 20", 55.68467, 12.56984, ""], ["카페", "Dallas Coffee", "Slagelsegade 2", 55.69811, 12.57919, ""], ["카페", "Dallas, København", "Victor Borges Pl. 8", 55.70173, 12.58089, ""], ["빵집", "Reinh. van Hauen", "Nordre Frihavnsgade 5", 55.7001, 12.57827, ""], ["식당", "ARK", "Nørre Farimagsgade 63", 55.68526, 12.56838, ""], ["식당", "The Olive Kitchen & Bar", "Nørregade 22", 55.68122, 12.57134, ""], ["식당", "Restaurant Abigail", "Nørregade 45", 55.67585, 12.56573, ""], ["쇼핑", "Dora", "Værnedamsvej 6", 55.67335, 12.55009, ""], ["식당", "Tadaima", "Silkegade 11", 55.68008, 12.5801, ""], ["쇼핑", "Dansk Made for Rooms", "Istedgade 80", 55.6695, 12.55374, ""], ["식당", "Hot Kotyr", "Nørrebrogade 76", 55.69154, 12.55334, ""], ["식당", "Beau Marché", "Ny Østergade 32", 55.68205, 12.58145, ""], ["식당", "Esmée", "Kongens Nytorv 8", 55.68129, 12.58631, ""], ["식당", "Broens Street Food", "Strandgade 95", 55.67788, 12.59681, ""], ["식당", "Kismet", "Adelgade 16", 55.68354, 12.58357, ""], ["쇼핑", "Friis-Holm Chokolade", "Kattingevej 18, Roskilde", 55.66831, 11.98629, ""], ["식당", "King Hans Cellar", "Vingårdstræde 6", 55.67877, 12.58414, ""], ["쇼핑", "Trine Tuxen Jewelry", "Elmegade 5", 55.68964, 12.55793, ""], ["쇼핑", "The AIAYU Store Frederiksberg", "Gl. Kongevej 80", 55.67458, 12.55042, ""], ["문화시설", "Thorvaldsens Museum", "Bertel Thorvaldsens Plads 2", 55.67655, 12.57827, ""], ["명소·공원", "Amager Fælled", "Artillerivej 73B", 55.65228, 12.57739, ""], ["문화시설", "Cisterns in Søndermarken", "Roskildevej 25A", 55.66954, 12.5242, ""], ["빵집", "Kong Hans Bakery", "Øster Farimagsgade 18", 55.69069, 12.5758, ""], ["식당", "Restaurant JATAK", "Rantzausgade 39", 55.68705, 12.54797, ""], ["문화시설", "Den Blå Planet", "Jacob Fortlingsvej 1", 55.63798, 12.65648, ""], ["쇼핑", "YES.COLLECT", "Fridtjof Nansens Pl. 2", 55.69624, 12.5908, "인스타로 오픈 날짜 확인 후 방문"], ["문화시설", "Museum Wegner", "Sønderlandevej 11, Tønder", 54.92881, 8.88268, ""], ["식당", "Sankt Annæ", "Sankt Annæ Pl. 12", 55.68141, 12.59125, ""], ["바", "The Roe Bar", "Vognmagergade 9", 55.68225, 12.57847, ""], ["카페", "Format Café", "Bredgade 68", 55.6868, 12.59312, ""], ["식당", "Fishmarket", "Hovedvagtsgade 2", 55.68091, 12.58441, ""], ["명소·공원", "Studio 41 Pilates", "Vesterbrogade 41E", 55.67236, 12.55636, ""], ["숙소", "Kaj Hotel", "Danneskiold-Samsøes Allé", 55.68335, 12.60618, ""], ["쇼핑", "LOUISE ROE", "Vognmagergade 9", 55.68248, 12.57811, ""], ["문화시설", "Bagsværd Kirke", "Taxvej 16, Bagsværd", 55.76184, 12.44404, ""], ["쇼핑", "Galleri Sonja", "Storegade 1, Allinge (보른홀름)", 55.27541, 14.80244, ""], ["식당", "Birrot", "Klareboderne 12", 55.68104, 12.57858, ""], ["문화시설", "Carlsberg Brewery Tours", "Gamle Carlsberg Vej 11", 55.66463, 12.53027, ""], ["식당", "Sporvejen", "Gråbrødretorv 17", 55.67947, 12.57567, ""], ["식당", "Fjora", "Krystalgade 22", 55.68068, 12.57166, ""], ["명소·공원", "CopenHill", "Vindmøllevej 6", 55.6846, 12.62003, ""], ["문화시설", "8 House", "Richard Mortensens Vej", 55.6176, 12.57174, ""], ["식당", "Carmen Copenhagen", "Larsbjørnsstræde 5", 55.67798, 12.56972, ""], ["숙소", "Hotel Bella Grande", "Vester Voldgade 23", 55.67752, 12.56758, ""], ["식당", "Palazzo Diner", "Axeltorv 6", 55.67636, 12.5644, ""], ["쇼핑", "Cecilie Bahnsen Boutique", "Store Strandstræde 19", 55.68129, 12.58901, ""], ["식당", "Geranium", "Per Henrik Lings Allé 4", 55.70375, 12.57219, ""], ["숙소", "호텔 알렉산드라", "H. C. Andersens Blvd. 8", 55.67703, 12.56608, ""], ["쇼핑", "Poul Stig", "Gl. Kongevej 87", 55.67455, 12.54926, ""], ["식당", "Delphine", "Vesterbrogade 40", 55.67251, 12.55582, ""], ["쇼핑", "Poul Stig Briller", "Østergade 24", 55.67995, 12.58298, ""], ["쇼핑", "Klassik", "Bredgade 3", 55.68131, 12.5876, ""], ["쇼핑", "Carl Hansen & Søn Flagship Store", "Bredgade 33", 55.68239, 12.58852, ""], ["쇼핑", "Louis Poulsen", "Kuglegårdsvej 19-23", 55.67886, 12.60107, ""], ["쇼핑", "Flos Scandinavia", "Kuglegårdsvej 13", 55.67918, 12.60072, ""], ["식당", "Kadeau København", "Wildersgade 10B", 55.67229, 12.58898, ""], ["식당", "Fabro", "Borgergade 134", 55.68661, 12.5878, ""], ["식당", "Cantina", "Borgergade 2", 55.68235, 12.58426, ""], ["식당", "Lille Petra", "Kronprinsessegade 4", 55.68287, 12.58113, ""], ["바", "Bevi Bevi", "Oehlenschlægersgade 53", 55.66799, 12.55018, ""], ["바", "ÅBEN Brewery, Tank Bar & Restaurant", "Slagtehusgade 15", 55.66825, 12.56157, ""], ["식당", "Bruno og Joel", "Store Strandstræde 9", 55.68108, 12.58832, ""], ["빵집", "H.U.G Bageri", "Øster Farimagsgade 20", 55.69083, 12.57594, ""], ["식당", "Gasoline Grill", "Landgreven 10", 55.68324, 12.58515, ""], ["식당", "Dandelion Burger", "Store Kongensgade 70", 55.68444, 12.58802, ""], ["바", "Ølhaven", "Gothersgade 8L", 55.68211, 12.58515, ""], ["문화시설", "Niels Brocks Gade 1", "Niels Brocks Gade 1", 55.67246, 12.57346, "국립음악원개조"], ["식당", "Restaurant Calma", "Jægersborggade 34", 55.69296, 12.54379, ""], ["명소·공원", "Sankt Pauls Gade 3", "Sankt Pauls Gade 3", 55.68682, 12.58926, ""], ["식당", "Ipsen & Co", "Gl. Kongevej 108", 55.67601, 12.54385, ""], ["문화시설", "Grundtvigs Kirke", "På Bjerget 14B", 55.71663, 12.53401, ""], ["빵집", "Pasteelo", "Frederiksborggade 31", 55.68512, 12.56742, ""], ["바", "ÅBEN Nordhavn", "Århusgade 122", 55.70724, 12.59252, ""], ["식당", "Mo Christianshavn", "Torvegade 26", 55.67315, 12.58963, ""], ["숙소", "Hotel Petra", "Dronningens Tværgade 45", 55.68456, 12.58341, ""], ["식당", "Amalie", "Amaliegade 11", 55.68281, 12.59196, ""], ["숙소", "Dahei Apartment Hotel", "Nyrnberggade 23H", 55.66509, 12.61914, ""], ["숙소", "Bob W Østerbro Copenhagen", "Teglværksgade 31", 55.70761, 12.55869, ""], ["쇼핑", "Vitra Showroom Copenhagen", "Klubiensvej 22", 55.70911, 12.60276, ""], ["쇼핑", "Dansk Møbelkunst Gallery", "Aldersrogade 6C", 55.70691, 12.56105, ""], ["쇼핑", "Design By Us", "Rentemestervej 43", 55.70676, 12.52731, ""], ["쇼핑", "Snowdrops Copenhagen", "Skagerrakvej 8", 55.71546, 12.60911, ""], ["식당", "Lille Fugl", "Gammel Strand 48", 55.6776, 12.57766, ""], ["카페", "Cafe Niko", "Papirøen 81", 55.67844, 12.5984, ""], ["식당", "Pico", "Grønnegade 36", 55.68145, 12.58352, ""], ["쇼핑", "MKDT Studio Boutique", "Store Strandstræde 9", 55.68106, 12.58825, ""], ["카페", "Original Coffee", "Sortedam Dossering 9", 55.68819, 12.56339, ""], ["쇼핑", "Flindt & Ørsted", "Nørre Farimagsgade 6", 55.6825, 12.56622, ""], ["카페", "Kaf", "Birkegade 21", 55.6908, 12.55797, ""], ["카페", "20 Grams - Specialty Coffee Shop", "Rosengården 13", 55.68228, 12.57236, ""], ["쇼핑", "Lokal ApS.", "Sønder Blvd. 59", 55.66608, 12.55201, ""], ["카페", "ORSA", "Vesterbrogade 46", 55.67247, 12.55528, ""], ["쇼핑", "Palette26", "Hyskenstræde 9", 55.67798, 12.57688, ""], ["쇼핑", "Wilén Store Nørrebro", "Nørrebrogade 106", 55.69325, 12.5509, ""], ["쇼핑", "Wilén Store København K", "Hyskenstræde 16", 55.67791, 12.57658, ""], ["쇼핑", "Colorful Standard", "Kronprinsensgade 6", 55.68061, 12.57916, ""], ["쇼핑", "Skall", "Store Strandstræde 21", 55.68127, 12.58912, ""], ["쇼핑", "Seks", "Krystalgade 6", 55.68124, 12.5744, ""], ["식당", "Barr", "Strandgade 93", 55.67782, 12.5963, ""], ["식당", "Ibens Smørrebrød", "Store Kongensgade 116A", 55.68757, 12.59035, ""], ["카페", "La Cabra", "Møntergade 3A", 55.68159, 12.57904, ""], ["식당", "Bar Amore", "Gl. Kongevej 74D", 55.67425, 12.55178, ""], ["식당", "Donna Restaurant", "Vester Voldgade 25", 55.67741, 12.56786, ""], ["식당", "Bar MORO", "Blegdamsvej 36", 55.69306, 12.56565, ""], ["식당", "LAMAR", "Gl. Kongevej 27", 55.67354, 12.55544, ""], ["식당", "Riviera", "Nansensgade 64", 55.68358, 12.56534, ""], ["식당", "Villette", "Fælledvej 12", 55.68916, 12.5603, ""], ["바", "Pompette", "Møllegade 3", 55.69051, 12.55534, ""], ["쇼핑", "Bintagged", "Frederiksborggade 54", 55.68601, 12.56598, ""], ["명소·공원", "Ørstedsparken", "Nørre Voldgade 1", 55.68101, 12.56695, ""], ["쇼핑", "Antikvariat", "Alhambravej 22", 55.67534, 12.54501, ""], ["쇼핑", "The Porcelain Cellar", "Læderstræde 11", 55.67804, 12.578, ""], ["식당", "Restaurant Odette", "Kompagnistræde 18", 55.67719, 12.57547, ""], ["식당", "Restaurant Koan", "Langeliniekaj 5", 55.69556, 12.59993, ""], ["바", "Apéro", "Gammel Mønt 41", 55.68185, 12.57975, ""], ["쇼핑", "The Apartment", "Overgaden Neden Vandet 33", 55.6732, 12.5914, ""], ["쇼핑", "The Audo", "Århusgade 130", 55.70751, 12.59438, ""], ["쇼핑", "Helle Mardahl Studio", "Bredgade 17", 55.68166, 12.58781, ""], ["식당", "Wild horses", "Borgbjergsvej 1", 55.65246, 12.53885, ""], ["빵집", "Bageriet Benji", "Fælledvej 23", 55.70388, 12.54179, ""], ["식당", "Rondo", "Sjællandsgade 7", 55.69323, 12.55221, ""], ["카페", "Alice Ice Cream & Coffee", "Markmandsgade 1", 55.66841, 12.59706, ""], ["빵집", "Ard Bakery", "Peter Bangs Vej 95", 55.67846, 12.50171, ""], ["식당", "Lido", "Vester Voldgade 104", 55.6723, 12.57707, ""], ["식당", "Dzidra", "Baldersgade 8", 55.69831, 12.54402, ""], ["식당", "BeitSalma", "Fælledvej 13", 55.6894, 12.56005, ""], ["식당", "Flere Fugle", "Rentemestervej 57", 55.70739, 12.5247, ""], ["카페", "Kafeteria SMK", "Sølvgade 48-50", 55.68904, 12.57903, ""], ["식당", "Norr", "Pilestræde 36", 55.68091, 12.58039, ""], ["식당", "Miio", "Kronprinsensgade 12", 55.68071, 12.57968, ""], ["쇼핑", "B&W Market", "Refshalevej 171B", 55.69278, 12.61261, ""], ["쇼핑", "Funky Junky Warehouse", "Refshalevej 163", 55.69238, 12.61236, ""], ["식당", "Wulff & Konstali - Nordhavn", "Århusgade 130", 55.70754, 12.59444, ""], ["식당", "Reffen - Copenhagen Street Food", "Refshalevej 167", 55.69363, 12.60823, ""], ["쇼핑", "Normann Copenhagen", "Niels Hemmingsens Gade 12", 55.67948, 12.57754, ""], ["식당", "La Banchina", "Refshalevej 141", 55.6893, 12.61093, ""], ["명소·공원", "Operaparken", "Ekvipagemestervej 18", 55.68091, 12.60056, ""], ["식당", "Kanalhuset", "Overgaden Oven Vandet 62A", 55.67446, 12.59476, ""], ["쇼핑", "Stilleben No. 22", "Frederiksborggade 22", 55.68231, 12.58105, ""], ["식당", "Grocery", "Elmegade 21", 55.69019, 12.55917, ""], ["숙소", "Hotel Nora Copenhagen", "Nørrebrogade 18B", 55.68806, 12.56052, ""], ["명소·공원", "Tivoli 정원", "Vesterbrogade 3", 55.67366, 12.56823, ""], ["식당", "La Table d'Eglantine", "Kompagnistræde 37", 55.67652, 12.57412, ""], ["식당", "Admiralgade 26", "Admiralgade 26", 55.67763, 12.58213, ""], ["바", "Bar Mikkeller", "Viktoriagade 8", 55.67191, 12.55754, ""], ["식당", "Ramen to Bíiru Nørrebro", "Griffenfeldsgade 28", 55.68786, 12.55404, ""], ["식당", "Pizzeria C´ho Fame", "Larsbjørnsstræde 7", 55.6781, 12.56962, ""], ["식당", "Lagune", "Krystalgade 14-16", 55.68097, 12.57319, ""], ["쇼핑", "Time's Up Vintage", "Krystalgade 4", 55.68128, 12.57462, ""], ["쇼핑", "Baum und Pferdgarten", "Vognmagergade 2", 55.68224, 12.57938, ""], ["쇼핑", "BEAT København V", "Enghave Pl. 13", 55.66684, 12.5458, ""], ["쇼핑", "Henrik Vibskov - Archive Boutique", "J. C. Jacobsens Gade 26", 55.66607, 12.5321, ""], ["쇼핑", "by Adelborg", "Bryggernes Plads 22", 55.66626, 12.53167, ""], ["쇼핑", "Sound Station", "Gl. Kongevej 94", 55.6753, 12.54688, ""], ["쇼핑", "Fredericia Furniture", "Løvstræde 1", 55.68041, 12.57718, ""], ["쇼핑", "Copenhagen Fleamarket", "Israels Plads", 55.68346, 12.56856, ""], ["쇼핑", "Artikel København", "", 55.67378, 12.55266, ""], ["식당", "Tivolihallen", "Vester Voldgade 91", 55.6746, 12.57312, ""], ["쇼핑", "Søstrene Grene", "Kultorvet 2", 55.68247, 12.57464, ""], ["쇼핑", "Søstrene Grene", "Amagertorv 24", 55.67872, 12.57621, ""], ["쇼핑", "Illums Bolighus", "Amagertorv 10", 55.67887, 12.57863, ""], ["쇼핑", "Norrlyst", "Kompagnistræde 8", 55.67762, 12.57632, ""], ["식당", "Carls Køkken", "Store Kongensgade 59G", 55.68438, 12.58762, ""], ["문화시설", "Amalienborg", "Amalienborg Slotsplads", 55.68406, 12.59302, ""], ["카페", "Original Coffee Illum Rooftop", "Østergade 60", 55.67909, 12.57987, ""], ["쇼핑", "Henrik Vibskov Boutique", "Gammel Mønt 14", 55.68201, 12.57998, ""], ["쇼핑", "Posterland", "Gothersgade 45", 55.68249, 12.58102, ""], ["숙소", "Zoku Copenhagen", "Amagerfælledvej 108", 55.65665, 12.59175, ""], ["쇼핑", "Østerlandsk Thehus", "Nørre Voldgade 9", 55.68289, 12.57047, ""], ["식당", "Høst", "Nørre Farimagsgade 41", 55.68335, 12.56615, ""], ["식당", "KOPAN STREET", "Nørregade 2", 55.67863, 12.57235, ""], ["카페", "Sonny", "Rådhusstræde 5", 55.67696, 12.57426, ""], ["문화시설", "Arken", "Skovvej 100, Ishøj", 55.60618, 12.38763, ""], ["쇼핑", "Summerbird", "Torvehallerne Hal 2", 55.68359, 12.56977, ""], ["빵집", "Rug Bakery", "Tietgensgade 39", 55.67127, 12.56727, ""], ["문화시설", "Arne Jacobsen gas station and ice cream parlor", "Kystvejen 24", 55.76324, 12.59948, ""], ["문화시설", "Jacobsen’s Bellavista Estate", "Strandvejen 419", 55.77606, 12.59107, ""], ["문화시설", "Arne Jacobsen’s own house in Klampenborg", "Strandvejen 413", 55.77448, 12.59155, ""], ["식당", "Gasoline Grill", "Niels Hemmingsens Gade 20A", 55.67956, 12.57738, ""], ["쇼핑", "CHAMOI Vintage Store", "Elmegade 2", 55.68938, 12.55806, ""], ["바", "BRUS", "Guldbergsgade 29", 55.69215, 12.55615, ""], ["명소·공원", "Bellevue Strand", "Klampenborg", 55.77879, 12.59239, ""], ["명소·공원", "Bakken", "Dyrehavsbakken 207", 55.77469, 12.57727, ""], ["빵집", "Skipper Bageri", "Østerbrogade 103", 55.70963, 12.57724, ""], ["빵집", "Juno the bakery", "Århusgade 48", 55.70618, 12.58182, ""], ["식당", "Amator", "Nordre Frihavnsgade 7", 55.70019, 12.57842, ""], ["명소·공원", "코펜하겐 식물원", "Gothersgade 128", 55.6849, 12.57339, ""], ["식당", "Poulette", "Møllegade 1", 55.69049, 12.55529, ""], ["식당", "Notre Dame", "Nørregade 7", 55.67877, 12.57201, ""], ["카페", "La Glace", "Skoubogade 3", 55.67859, 12.57358, ""], ["문화시설", "덴마크 왕립도서관", "Søren Kierkegaards Pl. 1", 55.6734, 12.58266, ""], ["식당", "Melo", "Peder Hvitfeldts Stræde 17", 55.68214, 12.57346, ""], ["바", "Bar Vitrine", "Møntergade 5", 55.68196, 12.57946, ""], ["식당", "AF Agger", "Gammel Mønt 25", 55.68148, 12.58065, ""], ["문화시설", "Wood Wood Museum", "Frederiksborggade 54", 55.68605, 12.56586, ""], ["숙소", "Hotel Rye", "Ryesgade 115", 55.69773, 12.57636, ""], ["쇼핑", "O-S-V. Secondhand Fashion", "Peder Hvitfeldts Stræde 4", 55.68136, 12.57427, ""], ["쇼핑", "Lego Store Copenhagen", "Vimmelskaftet 37", 55.67855, 12.5759, ""], ["바", "Apollo Bar", "Nyhavn 2", 55.68002, 12.58832, ""], ["쇼핑", "HGBB STUDIO", "Gl. Kongevej 91c", 55.67472, 12.54849, ""], ["쇼핑", "LopGun", "Vesterbrogade 88", 55.67247, 12.54885, ""], ["카페", "Darcy’s Kaffe", "Rantzausgade 2", 55.68532, 12.55329, ""], ["쇼핑", "LIÉ STUDIO", "Vognmagergade 9", 55.68234, 12.57858, ""], ["쇼핑", "Tekla Fabrics", "Vognmagergade 7a", 55.68219, 12.57888, ""], ["쇼핑", "House of Finn Juhl", "Gothersgade 9", 55.68158, 12.5845, ""], ["쇼핑", "Frama Studio Store", "Fredericiagade 57", 55.68693, 12.58606, ""], ["식당", "Bottega Barlie", "Fredericiagade 78", 55.68722, 12.58563, ""], ["식당", "studio x kitchen", "Dronningens Tværgade 52", 55.68469, 12.58358, ""], ["식당", "Diamond Slice", "Blågårdsgade 27", 55.68617, 12.55803, ""], ["카페", "Kompa'9", "Kompagnistræde 9", 55.67745, 12.57624, ""], ["식당", "Maduro", "Frederiksborggade 39", 55.68562, 12.56623, ""], ["바", "Veirhanen", "Ravnsborggade 7", 55.68853, 12.56174, ""], ["식당", "PRAG Nørrebro", "Nørrebrogade 45", 55.68899, 12.55751, ""], ["쇼핑", "Ferm Living", "Kuglegårdsvej 1", 55.67791, 12.60028, ""], ["빵집", "Hart", "Galionsvej 41", 55.67955, 12.60112, ""], ["빵집", "Lille Bakery", "Refshalevej 213B", 55.69005, 12.61333, ""], ["쇼핑", "Antik K", "Knabrostræde 13", 55.67746, 12.57503, ""], ["문화시설", "K-M Antik, Kunst", "Store Kongensgade 32", 55.6825, 12.58635, ""], ["쇼핑", "BUKA", "Store Kongensgade 18", 55.68194, 12.58587, ""], ["쇼핑", "Restorecph", "Skindergade 2", 55.67889, 12.57374, ""], ["쇼핑", "size?", "Købmagergade 47", 55.68093, 12.57652, ""], ["쇼핑", "Another Aspect", "Møntergade 3A", 55.68159, 12.57904, ""], ["쇼핑", "NAKED", "Store Regnegade 2", 55.68129, 12.58149, ""], ["쇼핑", "Boii Studios Kronprinsensgade", "Kronprinsensgade 5", 55.68063, 12.57887, ""], ["쇼핑", "A.C. Perchs Thehandel", "Kronprinsensgade 5", 55.68068, 12.57894, ""], ["식당", "The Midwestern Diner", "Kultorvet 15", 55.68254, 12.57364, ""], ["식당", "TorvehallerneKBH", "Frederiksborggade 21", 55.68378, 12.56893, ""], ["카페", "Atelier September", "Strandvejen 134", 55.74053, 12.57803, ""], ["카페", "Atelier September", "Århusgade 128D", 55.70738, 12.59332, ""], ["카페", "Atelier September", "Kronprinsessegade 62", 55.68739, 12.58493, ""], ["문화시설", "Christiansborg", "Prins Jørgens Gård 5", 55.67632, 12.58033, ""], ["카페", "H A N S Coffee", "Boldhusgade 6", 55.67742, 12.58184, ""], ["명소·공원", "Gammel Strand", "Gammel Strand 48", 55.67765, 12.57761, ""], ["빵집", "Hart", "Gammel Mønt 4", 55.68118, 12.58163, ""], ["빵집", "Hart", "Store Kongensgade 75", 55.68519, 12.58832, ""], ["식당", "Albatross & Venner", "Torvehallerne Hal 2", 55.68369, 12.56977, ""], ["카페", "Prolog Coffee Bar Randersgade", "Randersgade 45", 55.70517, 12.58062, ""], ["카페", "Prolog Coffee Bar Meatpacking District", "Høkerboderne 16", 55.66829, 12.55753, ""], ["문화시설", "Marmorkirken", "Frederiksgade 4", 55.68508, 12.58955, ""], ["쇼핑", "Royal Copenhagen Flagship Store", "Amagertorv 6", 55.67896, 12.57905, ""], ["문화시설", "Statens Museum for Kunst", "Sølvgade 48-50", 55.68881, 12.57833, ""], ["명소·공원", "Nyhavn", "Nyhavn", 55.67979, 12.59071, ""], ["문화시설", "Kunsthal Charlottenborg", "Nyhavn 2", 55.67989, 12.58826, ""], ["문화시설", "North Atlantic House", "Strandgade 91", 55.67768, 12.59663, ""], ["카페", "April Coffee Store & Showroom", "Pilestræde 39", 55.68106, 12.5795, ""], ["문화시설", "Hirschsprung Collection", "Stockholmsgade 20", 55.68999, 12.57739, ""], ["문화시설", "Copenhagen Contemporary", "Refshalevej 173A", 55.69354, 12.61357, ""], ["식당", "Noma", "Refshalevej 96", 55.68283, 12.61048, ""], ["문화시설", "Ny Carlsberg Glyptotek", "Dantes Plads 7", 55.67298, 12.57254, ""], ["빵집", "Bagt", "Borgergade 130", 55.68629, 12.58756, ""], ["문화시설", "Rosenborg Castle", "Øster Voldgade 4A", 55.6857, 12.57744, ""], ["카페", "Apotek 57", "Fredericiagade 57", 55.68699, 12.58579, ""], ["카페", "Andersen & Maillard", "Nørrebrogade 62", 55.69037, 12.5551, ""], ["카페", "Andersen & Maillard", "Ny Østergade 15", 55.68137, 12.58247, ""], ["명소·공원", "Søren Kierkegaard 동상", "Det Kongelige Biblioteks Have", 55.67451, 12.581, ""], ["쇼핑", "Studio Arhoj", "Skindergade 7", 55.68058, 12.5758, ""], ["쇼핑", "Krypt", "Elmegade 19", 55.6901, 12.5589, ""], ["문화시설", "Rundetårn", "Købmagergade 52A", 55.68135, 12.57573, ""], ["문화시설", "Louisiana Museum of Modern Art", "Gl Strandvej 13, Humlebæk", 55.96955, 12.54278, ""], ["문화시설", "Danish Architecture Centre", "Bryghuspladsen 10", 55.67229, 12.57893, ""], ["문화시설", "Designmuseum Danmark", "Bredgade 68", 55.68643, 12.59361, ""], ["문화시설", "Finn Juhl House", "Vilvordevej 110", 55.76695, 12.56298, ""], ["빵집", "Meyers Bageri", "Jægersborggade 9", 55.69186, 12.54496, ""], ["카페", "Emmerys", "Suhmsgade 2", 55.6823, 12.57666, ""], ["쇼핑", "Markers N Pens", "Jægersborggade 57", 55.69369, 12.54241, ""], ["카페", "Coffee Collective Torvehallerne", "Vendersgade 6D", 55.68357, 12.56947, ""], ["카페", "Democratic Coffee", "Krystalgade 15", 55.68086, 12.57346, ""], ["문화시설", "Copenhagen Main Library", "Krystalgade 15", 55.68091, 12.57367, ""], ["식당", "Venders Copenhagen", "Nørre Voldgade 11", 55.68313, 12.57071, ""], ["쇼핑", "HAY House", "Østergade 61", 55.67898, 12.58013, ""]]}
 ];
 const catOn={}; Object.keys(CATS).forEach(c=>catOn[c]=true);
 // 저장 장소는 일정 핀보다 아래 층에 두고, 가까운 것끼리 숫자 하나로 묶는다
@@ -253,7 +430,7 @@ const savedLayers=SAVED.map(L0=>{const g=null; L0.marks=[];
   const q=encodeURIComponent(n+(a?' '+a:''));
   const mk=L.marker([la,lo],{icon:L.divIcon({className:'',html:`<div class="sv" style="border-color:${L0.color}">${C[0]}</div>`,iconSize:[24,24],iconAnchor:[12,12]}),pane:'savedPane'})
    .bindTooltip(esc(n),{direction:'top',offset:[0,-10],className:'svt'})
-   .bindPopup(`<div class="c"><span style="color:${C[1]}">${C[0]} ${esc(c)}</span> · ${esc(L0.name)}</div><b>${esc(n)}</b>${a?`<div class="m">${esc(a)}</div>`:''}${m?`<div class="m">${esc(m)}</div>`:''}<div style="margin-top:6px"><a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">구글 지도에서 열기</a></div>`);
+   .bindPopup(`<div class="c"><span>${C[0]} ${esc(c)}</span> · ${esc(L0.name)}</div><b>${esc(n)}</b>${a?`<div class="m">${esc(a)}</div>`:''}${m?`<div class="m">${esc(m)}</div>`:''}<div style="margin-top:6px"><a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">구글 지도에서 열기</a></div>`);
   L0.marks.push([c,mk]);});
  return g;});
 function applySaved(){ savedCluster.clearLayers(); const add=[]; SAVED.forEach(L0=>{ if(!L0.on)return; L0.marks.forEach(([c,mk])=>{ if(catOn[c]!==false)add.push(mk)}); }); savedCluster.addLayers(add);
@@ -307,7 +484,7 @@ function show(i){
   m.bindTooltip(tl,{permanent:true,direction:'right',offset:[16,0],className:'lbl'});
   m.on('click',()=>pick(k,true)); placed[x.p]=m; pins.push(m);});
  for(let k=0;k<pts.length-1;k++){ const far=pts[k].far, opt=pts[k+1].opt||pts[k].opt;
-  L.polyline([pts[k].ll,pts[k+1].ll],{color:far?'#8B8577':'#1F3A5F',weight:far?2.5:4,opacity:opt?.35:.75,dashArray:far||opt?'6 8':null}).addTo(layer);}
+  L.polyline([pts[k].ll,pts[k+1].ll],{color:far?cv('--muted-foreground'):cv('--foreground'),weight:far?2.5:4,opacity:opt?.35:.75,dashArray:far||opt?'6 8':null}).addTo(layer);}
  bounds=L.latLngBounds(D.items.slice(D.focus||0).map(x=>[P[x.p][0],P[x.p][1]]));
  fit(); setTimeout(relabel,60);
  document.querySelectorAll('.it').forEach(e=>e.onclick=()=>pick(+e.dataset.k));
