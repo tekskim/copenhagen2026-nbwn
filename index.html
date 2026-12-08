@@ -257,9 +257,7 @@ header h1{font-size:20px;font-weight:700;white-space:nowrap}
 .leaflet-popup-content .m{color:var(--muted-foreground);margin-top:2px}
 .leaflet-popup-content a{color:var(--foreground);font-weight:600;text-decoration:underline}
 .leaflet-bar a{background:var(--popover);color:var(--foreground);border-color:var(--border)}
-#nav{position:absolute;right:var(--space-3);top:var(--space-3);z-index:500;display:flex;gap:var(--space-1)}
-#nav button{background:var(--popover);color:var(--popover-foreground);border:1px solid var(--border);border-radius:var(--radius-md);padding:6px 12px;font-size:14px;font-weight:500;box-shadow:var(--shadow-md)}
-#nav button:hover{background:var(--accent)}
+#fit{display:flex!important;align-items:center;justify-content:center}
 #saved{position:absolute;left:var(--space-3);bottom:28px;z-index:500;background:var(--popover);color:var(--popover-foreground);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);padding:var(--space-3);font-size:14px;min-width:190px}
 #saved h3{font-size:12px;font-weight:600;color:var(--muted-foreground);margin-bottom:6px}
 #saved label{display:flex;align-items:center;gap:var(--space-2);padding:3px 0;cursor:pointer;font-weight:500}
@@ -305,7 +303,6 @@ header h1{font-size:20px;font-weight:700;white-space:nowrap}
  .leaflet-tooltip.lbl{font-size:14px;padding:5px 9px}
  .leaflet-tooltip.svt{font-size:14px}
  .leaflet-popup-content{font-size:16px}.leaflet-popup-content b{font-size:20px}.leaflet-popup-content .c{font-size:14px}
- #nav button{font-size:16px;padding:8px 12px}
  .leaflet-control-zoom a{width:36px!important;height:36px!important;line-height:36px!important}
  #saved{bottom:22px;min-width:0;font-size:16px}
  #saved h3{font-size:14px}
@@ -319,7 +316,6 @@ header h1{font-size:20px;font-weight:700;white-space:nowrap}
   <section id="time"><div id="dayhead"></div><div id="axis"></div></section>
   <aside id="list"></aside>
   <div id="mapwrap"><div id="map"></div>
-    <div id="nav"><button id="prev">이전 날</button><button id="next">다음 날</button><button id="fit">전체 보기</button></div>
     <div id="saved"><h3>구글 지도 저장 목록</h3><div id="savedlist"></div></div>
   </div>
 </div>
@@ -517,7 +513,7 @@ function pick(k,fromMap){
  map.flyTo([p[0],p[1]],wide?Math.max(map.getZoom(),10):Math.max(map.getZoom(),15),{duration:.6});
  if(fromMap){const e=document.querySelector(`.it[data-k="${k}"]`);if(e)e.scrollIntoView({block:'nearest',behavior:'smooth'})}
 }
-$('#prev').onclick=()=>show(cur-1); $('#next').onclick=()=>show(cur+1); $('#fit').onclick=fit;
+{const z=document.querySelector('.leaflet-control-zoom'),a=document.createElement('a');a.href='#';a.id='fit';a.title=a.ariaLabel='이 날 동선 전체 보기';a.setAttribute('role','button');a.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg>';L.DomEvent.disableClickPropagation(a);a.onclick=e=>{e.preventDefault();fit()};z.appendChild(a);}
 document.addEventListener('keydown',e=>{ if(e.key=='ArrowLeft')show(cur-1); if(e.key=='ArrowRight')show(cur+1);
  if(e.key=='ArrowDown'){e.preventDefault();pick(Math.min(DAYS[cur].items.length-1,sel+1))} if(e.key=='ArrowUp'){e.preventDefault();pick(Math.max(0,sel-1))}});
 window.addEventListener('resize',()=>map.invalidateSize());

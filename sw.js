@@ -1,4 +1,4 @@
-const C='cph-v11';
+const C='cph-v12';
 const FILES=['./','index.html','manifest.json','icon-180.png','icon-512.png','map.pmtiles','lib/leaflet.css','lib/MarkerCluster.css','lib/leaflet.markercluster.js','lib/leaflet.js','lib/pmtiles.js','lib/protomaps-leaflet.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
