@@ -540,7 +540,7 @@ if(innerWidth<820)$('#saved').classList.add('fold');
 applySaved();
 
 function renderDays(){
- $('#days').innerHTML=DAYS.map((d,i)=>`<button class="${i==cur?'on':''} ${d.hol?'hol':''}" data-i="${i}"><b>${d.d}</b><span>${d.w}</span></button>`).join('');
+ $('#days').innerHTML=DAYS.map((d,i)=>`<button class="${i==cur?'on':''} ${d.hol||d.w=='일'?'hol':''}" data-i="${i}"><b>${d.d}</b><span>${d.w}</span></button>`).join('');
  document.querySelectorAll('#days button').forEach(b=>b.onclick=()=>show(+b.dataset.i));
 }
 function label(x,n){return x.home?'숙':String(n)}
@@ -641,7 +641,7 @@ function renderHome(){
   const cand=D.items.filter(x=>!x.home&&IMG[x.p]); const ph=cand.find(x=>x.p==THUMB[D.d])||cand.find(x=>x.key&&!used.has(x.p))||cand.find(x=>!used.has(x.p))||cand[0]; if(ph)used.add(ph.p);
   let hi=D.items.filter(x=>x.key); if(!hi.length)hi=D.items.filter(x=>x.fix);
   hi=hi.slice(0,2).map(x=>`<span>${esc(x.fix?x.tm:(x.tm||''))} ${esc(x.nm)}</span>`).join('');
-  return `<button class="hd ${di==i?'today':''}" data-i="${i}">${ph?`<img src="img/${ph.p}.jpg" alt="" width="64" height="64">`:`<span class="ph"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span>`}<span class="hdt"><span class="dd ${D.hol?'hol':''}">12/${D.d} ${D.w}</span><b>${esc(D.title)}</b><span class="hk">${hi}</span></span></button>`}).join('');
+  return `<button class="hd ${di==i?'today':''}" data-i="${i}">${ph?`<img src="img/${ph.p}.jpg" alt="" width="64" height="64">`:`<span class="ph"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span>`}<span class="hdt"><span class="dd ${D.hol||D.w=='일'?'hol':''}">12/${D.d} ${D.w}</span><b>${esc(D.title)}</b><span class="hk">${hi}</span></span></button>`}).join('');
  $('#hbook').innerHTML='<table class="hbk"><tbody>'+BOOK.map(b=>`<tr><td class="dt">${b[0]}</td><td><b>${esc(b[1])}</b><span>${esc(b[2])}</span>${b[4]?`<span class="bl">${b[4].map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join("")}</span>`:""}</td><td class="st">${b[3]?`<span class="tag ${b[3][0]}">${b[3][1]}</span>`:''}</td></tr>`).join('')+'</tbody></table>';
  $('#hmust').innerHTML=MUST.map(m=>`<li><span class="dt">${m[0]}</span>${esc(m[1])}</li>`).join('');
  $('#hquick').innerHTML=`<div class="hq"><span class="lb">주소</span><span>Gasværksvej 27, 1656 København V<br><small>에어비앤비 · 열쇠 보관함 · 중앙역에서 걸어서 약 10분</small></span><a class="hb" href="${gmap('home')}" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg> 구글 지도</a></div>`;
