@@ -214,6 +214,7 @@ header h1{font-size:20px;font-weight:700;white-space:nowrap}
 #axis .tick span{white-space:nowrap;position:absolute;bottom:3px;left:4px;font-size:12px;color:var(--muted-foreground)}
 #axis .blk{position:absolute;top:8px;height:34px;border-radius:var(--radius-sm);background:var(--secondary);border:1px solid var(--edge);color:var(--foreground);font-size:12px;font-weight:600;padding:0 6px;display:flex;align-items:center;overflow:hidden;white-space:nowrap;cursor:pointer;min-width:22px}
 #axis .blk.key{background:var(--primary);border-color:var(--primary);color:var(--primary-foreground)}
+#axis .blk.flex{background:var(--background);border-color:var(--input);color:var(--muted-foreground);font-weight:500}
 #axis .blk.opt{background:var(--background);border-style:dashed;border-color:var(--input);color:var(--muted-foreground)}
 #axis .blk.home{background:var(--muted);border-color:var(--border);color:var(--muted-foreground)}
 #axis .blk.move{top:18px;height:14px;border-radius:0;background:repeating-linear-gradient(90deg,var(--input) 0 6px,transparent 6px 10px);border:0;padding:0;min-width:0;opacity:.6}
@@ -226,6 +227,10 @@ header h1{font-size:20px;font-weight:700;white-space:nowrap}
 .it.sel{background:var(--accent)}
 .num{width:28px;height:28px;border-radius:50%;background:var(--background);color:var(--foreground);border:2px solid var(--foreground);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
 .it.key .num{background:var(--primary);border-color:var(--primary);color:var(--primary-foreground)}
+.num{position:relative}
+.it.key .num::after,.pin.key::after{content:"★";position:absolute;top:-8px;right:-9px;font-size:13px;line-height:1;color:var(--spark);text-shadow:0 0 2px var(--background),0 0 2px var(--background)}
+.it.flex .num{border-color:var(--input);color:var(--muted-foreground);font-weight:500}
+.it .ct{display:inline-block;font-size:12px;font-weight:500;color:var(--muted-foreground);border:1px solid var(--border);border-radius:var(--radius-sm);padding:0 5px;margin-right:6px;vertical-align:1px}
 .it.opt .num{background:var(--background);color:var(--muted-foreground);border:2px dashed var(--input)}
 .it.home .num{background:var(--muted);border-color:var(--border);color:var(--muted-foreground);border-radius:var(--radius-sm);font-size:12px}
 .it.home{padding-top:var(--space-2);padding-bottom:var(--space-2)}
@@ -242,6 +247,8 @@ header h1{font-size:20px;font-weight:700;white-space:nowrap}
 #map{position:absolute;inset:0}
 .pin{width:28px;height:28px;border-radius:50%;background:var(--background);color:var(--foreground);font:700 14px/24px var(--font-sans);text-align:center;border:2px solid var(--foreground);box-shadow:var(--shadow-sm)}
 .pin.key{background:var(--primary);color:var(--primary-foreground);border-color:var(--background)}
+.pin{position:relative}
+.pin.flex{border-color:var(--input);color:var(--muted-foreground);font-weight:500}
 .pin.opt{background:var(--background);color:var(--muted-foreground);border:2px dashed var(--input)}
 .pin.home{background:var(--muted);color:var(--foreground);border-color:var(--foreground);font-size:12px;border-radius:var(--radius-sm)}
 .pin.sel{transform:scale(1.3);outline:2px solid var(--ring);outline-offset:2px}
@@ -460,7 +467,7 @@ const DAYS=[
 {d:28,w:"월",reg:"코펜하겐",title:"운하 투어 · 홀멘 · KAI",note:"홀멘의 Kuglegårdsvej에 가구·조명 가게가 모여 있고, 다리 하나 건너 KAI가 있습니다.",items:[
  {p:"home",home:1,s:9,e:9.2,tm:"09시쯤",nm:"숙소 출발",ds:"",mv:"걸어서 약 5분"},
  {p:"ors",s:9.3,e:10.1,tm:"아침",nm:"ORSA",ds:"숙소 근처 카페에서 느긋하게 아침",mv:TO_C+", 걸어서 5분"},
- {p:"nyh",s:11,e:12.1,tm:"11:00",nm:"운하 투어",ds:"뉘하운 출발. 10:00~17:30, 30분마다 출발(1시간). 11:00 출발 189크로네",mv:"다리(Inderhavnsbroen)를 건너 걸어서 약 15분"},
+ {p:"nyh",ct:"투어",s:11,e:12.1,tm:"11:00",nm:"운하 투어",ds:"뉘하운 출발. 10:00~17:30, 30분마다 출발(1시간). 11:00 출발 189크로네",mv:"다리(Inderhavnsbroen)를 건너 걸어서 약 15분"},
  {p:"hrt",s:12.4,e:13.2,tm:"점심",nm:"Hart 베이커리 홀멘",ds:"빵과 커피로 점심",mv:"걸어서 3분"},
  {p:"fer",s:13.3,e:15.1,tm:"오후",nm:"ferm LIVING · Louis Poulsen · Flos",ds:"Kuglegårdsvej 한 거리에 붙어 있는 가구·조명 매장",mv:"걸어서 약 10분"},
  {p:"kai",s:15.5,e:17.5,tm:"15~17시 시작",key:1,nm:"KAI 웰니스",tag:["todo","12/14 예약"],ds:"사우나, 온탕·열탕·냉탕, 옥상 온천. 2시간. 수영복, 수건 2장, 물병 챙기기",mv:"다리를 건너 걸어서 10분"},
@@ -543,6 +550,10 @@ function renderDays(){
  $('#days').innerHTML=DAYS.map((d,i)=>`<button class="${i==cur?'on':''} ${d.hol||d.w=='일'?'hol':''}" data-i="${i}"><b>${d.d}</b><span>${d.w}</span></button>`).join('');
  document.querySelectorAll('#days button').forEach(b=>b.onclick=()=>show(+b.dataset.i));
 }
+const CAT={hotel:"숙소",gmp:"공항",hnd:"공항",icn:"공항",cph:"공항",kh:"역",kgn:"역",hum:"역",rad:"광장",str:"쇼핑 거리",nyh:"관광 명소",ama:"관광 명소",mar:"교회",tiv:"놀이공원",run:"관광 명소",ros:"관광 명소",vue:"영화관",lou:"미술관",kai:"웰니스",tor:"시장",ill:"가게",gly:"미술관",des:"박물관",am:"카페",vil:"크리스마스 마켓",smk:"미술관",dac:"전시관",ors:"카페",hrt:"빵집",fer:"가게",chs:"가게",fra:"가게",tek:"가게",arh:"가게",dor:"가게",dmr:"가게",pro:"카페"};
+const FLEX=new Set(["카페","빵집","가게","식당","크리스마스 마켓"]);
+const cat=x=>x.home?'':(x.ct||CAT[x.p]||'');
+const cls=x=>`${x.key?'key':''} ${x.opt?'opt':''} ${x.home?'home':''} ${!x.key&&!x.home&&!x.opt&&FLEX.has(cat(x))?'flex':''}`;
 function label(x,n){return x.home?'숙':String(n)}
 function show(i){
  cur=Math.max(0,Math.min(DAYS.length-1,i)); sel=-1; const D=DAYS[cur]; const wasHome=!$('#home').hidden; $('#home').hidden=true; $('#app').hidden=false; if(wasHome)scrollTo(0,0); renderDays(); map.closePopup(); history.replaceState(null,'','#d='+D.d);
@@ -556,7 +567,7 @@ function show(i){
   const nx=D.items.slice(k+1).find(y=>y.s!=null);
   if(nx&&x.mv&&nx.s>x.e)h+=`<div class="blk move" style="left:${X(x.e)}%;width:${X(nx.s)-X(x.e)}%" title="${esc(x.mv)}"></div>`;
   const nm=x.home?'숙소':`${x.n}. ${x.nm}`;
-  h+=`<div class="blk ${x.key?'key':''} ${x.opt?'opt':''} ${x.home?'home':''}" data-k="${k}" style="left:${X(x.s)}%;width:${X(x.e)-X(x.s)}%" title="${hh(x.s)}~${hh(x.e)} ${esc(x.nm)}"><span class="tx">${esc(nm)}</span></div>`;});
+  h+=`<div class="blk ${cls(x)}" data-k="${k}" style="left:${X(x.s)}%;width:${X(x.e)-X(x.s)}%" title="${hh(x.s)}~${hh(x.e)} ${esc(x.nm)}"><span class="tx">${esc(nm)}</span></div>`;});
  const PXH=innerWidth<820?92:70;
  $('#axis').innerHTML=`<div id="axisin" style="width:${(b-a)*PXH}px">${h}</div>`;
  $('#axis').scrollLeft=0;
@@ -565,16 +576,16 @@ function show(i){
  // 목록
  let l=''; D.items.forEach((x,k)=>{
   const est=x.s!=null&&!x.fix?`<i>예상 ${hh(r10(x.s))}${x.e-x.s>0.3?'~'+hh(r10(x.e)):''}</i>`:'';
-  l+=`<div class="it ${x.key?'key':''} ${x.opt?'opt':''} ${x.home?'home':''}" data-k="${k}"><div class="num">${label(x,x.n)}</div><div><div class="tm">${x.tm||'&nbsp;'}${est}</div><div class="nm">${x.nm}${x.tag?`<span class="tag ${x.tag[0]}">${x.tag[1]}</span>`:''}</div>${x.ds?`<div class="ds">${x.ds}</div>`:''}<a class="gm" href="${gmap(x.p)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="구글 지도에서 열기" aria-label="구글 지도에서 열기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></div></div>`;
+  l+=`<div class="it ${cls(x)}" data-k="${k}"><div class="num">${label(x,x.n)}</div><div><div class="tm">${cat(x)?`<span class="ct">${cat(x)}</span>`:''}${x.tm||'&nbsp;'}${est}</div><div class="nm">${x.nm}${x.tag?`<span class="tag ${x.tag[0]}">${x.tag[1]}</span>`:''}</div>${x.ds?`<div class="ds">${x.ds}</div>`:''}<a class="gm" href="${gmap(x.p)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="구글 지도에서 열기" aria-label="구글 지도에서 열기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></div></div>`;
   if(x.mv)l+=`<div class="mv">${x.mv}</div>`;});
- l+=`<div id="foot">「예상」이라고 적힌 시각은 동선을 보려고 넣은 어림값입니다. 비행기, 근위병 교대, 영화처럼 정해진 시각에는 「예상」이 붙지 않습니다. 걷는 시간은 지도상 거리로 어림한 값입니다. 회색 네모 「숙」 핀이 숙소입니다.</div>`;
+ l+=`<div id="foot">「예상」이라고 적힌 시각은 동선을 보려고 넣은 어림값입니다. 비행기, 근위병 교대, 영화처럼 정해진 시각에는 「예상」이 붙지 않습니다. 걷는 시간은 지도상 거리로 어림한 값입니다. 회색 네모 「숙」 핀이 숙소입니다. ★ 검은 번호는 그날 꼭 갈 곳, 검은 테두리 번호는 일정에 넣은 곳, 옅은 테두리 번호는 카페·가게처럼 그날 사정에 따라 바꿔도 되는 곳입니다.</div>`;
  $('#list').innerHTML=l; $('#list').scrollTop=0;
  // 지도
  layer.clearLayers(); pins=[]; const placed={}; const pts=[];
  D.items.forEach((x,k)=>{const p=P[x.p]; const ll=[p[0],p[1]];
   if(!x.opt||x.s!=null)pts.push({ll,far:x.far,opt:x.opt});
   if(placed[x.p]){pins.push(placed[x.p]);return}
-  const m=L.marker(ll,{icon:L.divIcon({className:'',html:`<div class="pin ${x.key?'key':''} ${x.opt?'opt':''} ${x.home?'home':''}">${label(x,x.n)}</div>`,iconSize:[30,30],iconAnchor:[15,15]}),zIndexOffset:x.home?800:(x.key?500:0)}).addTo(layer);
+  const m=L.marker(ll,{icon:L.divIcon({className:'',html:`<div class="pin ${cls(x)}">${label(x,x.n)}</div>`,iconSize:[30,30],iconAnchor:[15,15]}),zIndexOffset:x.home?800:(x.key?500:0)}).addTo(layer);
   const tl=x.home?`${p[2]}`:`<small>${x.fix?x.tm:(x.s!=null?hh(r10(x.s)):x.tm)}</small>${x.nm}`;
   m.bindTooltip(tl,{permanent:true,direction:'right',offset:[16,0],className:'lbl'});
   m.on('click',()=>pick(k,true)); placed[x.p]=m; pins.push(m);});
