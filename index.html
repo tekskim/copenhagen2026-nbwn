@@ -282,6 +282,12 @@ header h1{font-size:20px;font-weight:700;white-space:nowrap}
 .it.sel .gm{display:inline-flex}
 .it{position:relative}
 .it.sel .tm,.it.sel .nm{padding-right:var(--space-8)}
+.bub .leaflet-popup-content{margin:var(--space-3);width:236px!important}
+.bub .bi{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius-sm);background:var(--muted)}
+.bub .cr{font-size:12px;color:var(--muted-foreground);margin:var(--space-1) 0 var(--space-2);line-height:1.4}
+.bub b{font-size:16px;display:block}
+.bub ul{margin:var(--space-2) 0 0;padding-left:18px}
+.bub li{font-size:14px;line-height:1.5;margin-top:2px}
 @media (max-width:820px){
  #app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 58vh auto;grid-template-areas:"head" "time" "map" "list";height:auto;min-height:100%}
  header{padding:var(--space-3) var(--space-4) var(--space-2)}#time{padding:var(--space-3) var(--space-4)}
@@ -296,6 +302,7 @@ header h1{font-size:20px;font-weight:700;white-space:nowrap}
  .it .nm{font-size:20px}.it .tm{font-size:16px}.it .ds{font-size:16px}
  .it.home .nm{font-size:16px}
  .mv{font-size:14px}
+ .bub b{font-size:16px}.bub li{font-size:14px}
  .gm{width:36px;height:36px}
  .it.sel .tm,.it.sel .nm{padding-right:44px}
  .gm svg{width:20px;height:20px}
@@ -340,6 +347,10 @@ const GQ={home:"Gasværksvej 27, 1656 København V",hotel:"Villa Fontaine Grand 
 const gmap=k=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(GQ[k]||P[k][2]);
 // s·e = 시작·끝 시각(시). fix = 정해진 시각. home = 숙소·호텔. mv = 다음 장소까지 이동 방법. far = 기차·비행기 구간
 const TO_C="걸어서 중앙역 약 10분, 메트로 M3로 Kongens Nytorv역까지 약 5분";
+// 말풍선 주의사항 (날짜|항목 이름)
+const TIPS={"24|코펜하겐 공항": ["입국 심사와 짐 찾기에 40~50분쯤 걸린다고 잡았습니다", "기차표는 타기 전에 Rejsebillet 앱이나 발권기에서 신용카드로 삽니다"], "24|코펜하겐 중앙역": ["이날 큰 마트는 쉽니다. 역 안 매장에서 첫날 먹을 것을 삽니다"], "24|숙소 체크인, 쉬기": ["체크인은 15시 이후. 열쇠 보관함으로 들어갑니다"], "24|시청 광장": ["시내버스는 17:30~22:00에 멈춥니다"], "24|스트뢰에 거리": ["가게는 거의 닫혀 있습니다. 조명을 보며 걷는 산책입니다"], "25|아말리엔보르 궁전 광장": ["근위병 교대는 매일 12:00. 조금 일찍 가서 자리를 잡습니다"], "25|프레데릭 교회": ["크리스마스 예배 때는 안을 못 볼 수 있습니다(확인 못 함)"], "25|티볼리 공원": ["12/25는 11~23시 개장", "입장권이 따로 있습니다"], "26|로센보르 성": ["10~16시", "왕관과 보물은 지하 보물실에 있습니다"], "26|원형탑 전망대": ["겨울에는 매일 10~18시", "천문대는 복원 공사로 닫혀 있습니다"], "26|크리스티안스보르 궁전": ["10~17시. 행사가 있으면 갑자기 닫을 수 있습니다", "마구간은 13:30~16:00이라 먼저 봅니다"], "26|듄 3 IMAX": ["16:40까지 도착", "H열 1·2번. 표 QR 코드는 Gmail에 있습니다"], "27|코펜하겐 중앙역": ["City Pass Large 24시간권(1인 200크로네)을 앱이나 발권기에서 삽니다"], "27|루이지애나 미술관": ["11~18시", "표 PDF의 QR 코드로 입장. 카페와 조각 공원도 이 표로 들어갑니다"], "27|중앙역 도착": ["돌아오는 길에 남은 일정에 먹을 장을 봅니다"], "28|운하 투어": ["11:00 출발, 1시간. 어른 189크로네", "겨울에는 지붕 있는 난방 배로 다닙니다"], "28|구세주 교회": ["탑은 날씨가 나쁘면 닫습니다", "탑 꼭대기 쪽 계단은 바깥에 나 있습니다"], "28|크리스티아니아": ["사진 촬영을 하지 말라는 구역이 있습니다. 안내판을 따릅니다"], "28|KAI 웰니스": ["예약한 2시간 안에 옷 갈아입기까지 마칩니다", "수영복, 수건 2장, 샤워용품, 슬리퍼, 물병", "들어가기 전에 비누로 씻습니다. 사진 촬영 금지"], "29|토르브할렌 시장": ["평소 평일 10~19시"], "29|티볼리 공원": ["12/29는 11~22시"], "29|디자인뮤지엄 덴마크": ["평소 화요일 10~18시"], "30|중앙역에 짐 맡기기": ["Istedgade 쪽 출구 옆 보관함, 24시간 70~80크로네", "칸이 없으면 같은 자리 직원 보관소(75~85크로네)"], "30|글립토테크 미술관": ["매달 마지막 수요일 무료 입장일이라 붐빌 수 있습니다", "큰 가방은 못 들고 들어갑니다"], "30|코펜하겐 공항": ["21:50까지 체크인·짐 부치기 마감(출발 90분 전)", "20:20까지 공항 도착을 권합니다"], "31|코펜하겐 공항": ["SK987편. 비행 약 11시간 40분"]};
+// 장소 사진 (위키미디어 공용, 자유 이용 사진)
+const IMG={"nyh": {"a": "European Commission", "l": "CC BY 4.0"}, "ama": {"a": "European Commission / Joshua Andrew Gross", "l": "CC BY 4.0"}, "mar": {"a": "Lars Mongs, Arxfoto", "l": "CC BY 4.0"}, "kas": {"a": "CucombreLibre from New York, NY, USA", "l": "CC BY 2.0"}, "tiv": {"a": "European Commission", "l": "CC BY 4.0"}, "ros": {"a": "Falk2", "l": "CC BY-SA 4.0"}, "run": {"a": "Avda", "l": "CC BY-SA 3.0"}, "chb": {"a": "Julian Herzog (Website)", "l": "CC BY 4.0"}, "lou": {"a": "Lars Plougmann", "l": "CC BY-SA 2.0"}, "vfk": {"a": "Avda", "l": "CC BY-SA 3.0"}, "chr": {"a": "Franklin Heijnen", "l": "CC BY-SA 2.0"}, "ill": {"a": "Fred Romero from Paris, France", "l": "CC BY 2.0"}, "gly": {"a": "kallerna", "l": "CC BY-SA 4.0"}, "des": {"a": "Patti Manolis", "l": "CC BY 2.0"}, "rad": {"a": "European Commission", "l": "CC BY 4.0"}, "str": {"a": "Olga Itenberg", "l": "CC BY 2.0"}, "vue": {"a": "kallerna", "l": "CC BY-SA 4.0"}};
 const DAYS=[
 {d:23,w:"수",reg:"서울 → 도쿄",title:"하네다 공항에서 하룻밤",note:"시각은 각 도시의 현지 시각입니다.",items:[
  {p:"gmp",s:17.5,e:19.5,tm:"19:30 출발",fix:1,nm:"김포공항",ds:"KE2105편",mv:"비행 약 2시간",far:1},
@@ -402,11 +413,14 @@ const DAYS=[
  {p:"str",s:14.5,e:18.5,tm:"오후",nm:"남은 쇼핑",ds:"스트뢰에 거리. 18:30쯤 중앙역으로 출발",mv:"걸어서 중앙역 약 15분"},
  {p:"kh",s:19,e:19.4,tm:"19:00쯤",nm:"중앙역에서 짐 찾기",ds:"",mv:"기차 약 15분"},
  {p:"cph",s:19.9,e:23.33,tm:"23:20 출발",fix:1,nm:"코펜하겐 공항",ds:"20:00 전후 도착. SK987편. 21:50 체크인 마감"}]},
-{d:31,w:"목",reg:"서울",title:"집으로",note:"",items:[
+{d:31,w:"목",reg:"코펜하겐 → 서울",title:"집으로",note:"시각은 각 도시의 현지 시각입니다. 코펜하겐보다 서울이 8시간 빠릅니다.",items:[
+ {p:"cph",s:0,e:0.4,tm:"전날 23:20 출발",fix:1,nm:"코펜하겐 공항",ds:"SK987편",mv:"비행 약 11시간 40분",far:1},
  {p:"icn",s:19,e:20,tm:"19:00 도착",fix:1,key:1,nm:"인천공항",ds:""}]}
 ];
 const map=L.map('map',{zoomControl:true,maxZoom:18});
 // 배경 지도: 코펜하겐 일대는 파일로 넣은 벡터 지도(인터넷 없어도 보임). 많이 축소했을 때만 인터넷 지도.
+map.createPane('landPane').style.zIndex=150;
+fetch('land.json').then(r=>r.json()).then(g=>L.geoJSON(g,{pane:'landPane',interactive:false,style:{color:cv('--input'),weight:1,fillColor:cv('--background'),fillOpacity:1}}).addTo(map)).catch(()=>{});
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:8,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
 (async()=>{
   try{
@@ -503,6 +517,13 @@ function relabel(){ const ms=[...new Set(pins)].filter(Boolean); const pt=ms.map
   const t=m.getTooltip(); if(!t)return; const dir=left?'left':'right'; if(t.options.direction!=dir){const c=t.getContent(); m.unbindTooltip(); m.bindTooltip(c,{permanent:true,direction:dir,offset:[left?-16:16,0],className:'lbl'});} }); }
 map.on('zoomend',()=>setTimeout(relabel,30));
 function fit(){ if(!bounds)return; map.invalidateSize(); if(bounds.getNorthEast().equals(bounds.getSouthWest()))map.setView(bounds.getCenter(),11); else map.fitBounds(bounds,{padding:[70,110],maxZoom:15}); }
+let bubT=0;
+function bubble(D,x,p){
+ const t=TIPS[D.d+'|'+x.nm]||[], im=IMG[x.p];
+ if(!t.length&&!im)return;
+ const h=(im?`<img class="bi" src="img/${x.p}.jpg" alt="" width="240" height="135"><div class="cr">사진: ${esc(im.a)} · ${esc(im.l)} · Wikimedia Commons</div>`:'')+`<b>${esc(x.nm)}</b>`+(t.length?`<ul>${t.map(v=>`<li>${esc(v)}</li>`).join('')}</ul>`:'');
+ L.popup({className:'bub',maxWidth:260,minWidth:220,offset:[0,-12],autoPanPadding:[16,16]}).setLatLng([p[0],p[1]]).setContent(h).openOn(map);
+}
 function pick(k,fromMap){
  sel=k; const D=DAYS[cur],x=D.items[k];
  document.querySelectorAll('.it').forEach(e=>e.classList.toggle('sel',+e.dataset.k==k));
@@ -511,6 +532,7 @@ function pick(k,fromMap){
  pins.forEach(m=>{const el=m&&m.getElement();if(el)el.querySelector('.pin').classList.toggle('sel',m===pins[k])});
  const p=P[x.p]; const wide=bounds.getNorth()-bounds.getSouth()>1;
  map.flyTo([p[0],p[1]],wide?Math.max(map.getZoom(),10):Math.max(map.getZoom(),15),{duration:.6});
+ clearTimeout(bubT); bubT=setTimeout(()=>bubble(D,x,p),650);
  if(fromMap){const e=document.querySelector(`.it[data-k="${k}"]`);if(e)e.scrollIntoView({block:'nearest',behavior:'smooth'})}
 }
 {const z=document.querySelector('.leaflet-control-zoom'),a=document.createElement('a');a.href='#';a.id='fit';a.title=a.ariaLabel='이 날 동선 전체 보기';a.setAttribute('role','button');a.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg>';L.DomEvent.disableClickPropagation(a);a.onclick=e=>{e.preventDefault();fit()};z.appendChild(a);}
