@@ -278,6 +278,10 @@ header h1{font-size:20px;font-weight:700;white-space:nowrap}
 #cats button{font-size:12px;font-weight:500;padding:3px 8px;border-radius:var(--radius-sm);background:var(--secondary);border:1px solid var(--border)}
 #cats button em{font-style:normal;color:var(--muted-foreground);font-weight:400}
 #cats button.off{opacity:.4;text-decoration:line-through}
+.gm{display:none;margin-top:var(--space-2);padding:6px 12px;border-radius:var(--radius-md);background:var(--background);color:var(--foreground);border:1px solid var(--input);font-size:14px;font-weight:500;text-decoration:none}
+.gm:hover{background:var(--accent)}
+.gm:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.it.sel .gm{display:inline-block}
 @media (max-width:820px){
  #app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 58vh auto;grid-template-areas:"head" "time" "map" "list";height:auto;min-height:100%}
  header{padding:var(--space-3) var(--space-4) var(--space-2)}#time{padding:var(--space-3) var(--space-4)}
@@ -292,6 +296,7 @@ header h1{font-size:20px;font-weight:700;white-space:nowrap}
  .it .nm{font-size:20px}.it .tm{font-size:16px}.it .ds{font-size:16px}
  .it.home .nm{font-size:16px}
  .mv{font-size:14px}
+ .gm{font-size:16px;padding:8px 14px}
  #foot{font-size:14px}
  .leaflet-tooltip.lbl{font-size:14px;padding:5px 9px}
  .leaflet-tooltip.svt{font-size:14px}
@@ -330,6 +335,9 @@ const P={
  tor:[55.6839,12.5696,"토르브할렌 시장"], ill:[55.6789,12.5786,"일룸스 볼리후스"], gly:[55.6725,12.5718,"글립토테크 미술관"],
  des:[55.6864,12.5944,"디자인뮤지엄 덴마크"], kgn:[55.6797,12.5852,"Kongens Nytorv역"]
 };
+// 구글 지도에서 찾을 이름 (현지 표기)
+const GQ={home:"Gasværksvej 27, 1656 København V",hotel:"Villa Fontaine Grand Haneda Airport",gmp:"Gimpo International Airport",hnd:"Haneda Airport Terminal 3",icn:"Incheon International Airport",cph:"Copenhagen Airport",kh:"København H",rad:"Rådhuspladsen",str:"Strøget, København",nyh:"Nyhavn",ama:"Amalienborg",mar:"Marmorkirken",kas:"Kastellet",mer:"Den Lille Havfrue",tiv:"Tivoli Gardens",ros:"Rosenborg Slot",run:"Rundetaarn",chb:"Christiansborg Slot",vue:"Vue Fisketorvet",lou:"Louisiana Museum of Modern Art",hum:"Humlebæk Station",vfk:"Vor Frelsers Kirke",chr:"Christiania",kai:"KAI - vandkulturhuset på Papirøen",tor:"Torvehallerne",ill:"Illums Bolighus",gly:"Ny Carlsberg Glyptotek",des:"Designmuseum Danmark",kgn:"Kongens Nytorv Station"};
+const gmap=k=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(GQ[k]||P[k][2]);
 // s·e = 시작·끝 시각(시). fix = 정해진 시각. home = 숙소·호텔. mv = 다음 장소까지 이동 방법. far = 기차·비행기 구간
 const TO_C="걸어서 중앙역 약 10분, 메트로 M3로 Kongens Nytorv역까지 약 5분";
 const DAYS=[
@@ -470,9 +478,9 @@ function show(i){
  // 목록
  let l=''; D.items.forEach((x,k)=>{
   const est=x.s!=null&&!x.fix?`<i>예상 ${hh(r10(x.s))}${x.e-x.s>0.3?'~'+hh(r10(x.e)):''}</i>`:'';
-  l+=`<div class="it ${x.key?'key':''} ${x.opt?'opt':''} ${x.home?'home':''}" data-k="${k}"><div class="num">${label(x,x.n)}</div><div><div class="tm">${x.tm||'&nbsp;'}${est}</div><div class="nm">${x.nm}${x.tag?`<span class="tag ${x.tag[0]}">${x.tag[1]}</span>`:''}</div>${x.ds?`<div class="ds">${x.ds}</div>`:''}</div></div>`;
+  l+=`<div class="it ${x.key?'key':''} ${x.opt?'opt':''} ${x.home?'home':''}" data-k="${k}"><div class="num">${label(x,x.n)}</div><div><div class="tm">${x.tm||'&nbsp;'}${est}</div><div class="nm">${x.nm}${x.tag?`<span class="tag ${x.tag[0]}">${x.tag[1]}</span>`:''}</div>${x.ds?`<div class="ds">${x.ds}</div>`:''}<a class="gm" href="${gmap(x.p)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">구글 지도에서 열기</a></div></div>`;
   if(x.mv)l+=`<div class="mv">${x.mv}</div>`;});
- l+=`<div id="foot">「예상」이라고 적힌 시각은 동선을 보려고 넣은 어림값입니다. 비행기, 근위병 교대, 영화처럼 정해진 시각에는 「예상」이 붙지 않습니다. 걷는 시간은 지도상 거리로 어림한 값입니다. 초록색 「숙」 핀이 숙소입니다.</div>`;
+ l+=`<div id="foot">「예상」이라고 적힌 시각은 동선을 보려고 넣은 어림값입니다. 비행기, 근위병 교대, 영화처럼 정해진 시각에는 「예상」이 붙지 않습니다. 걷는 시간은 지도상 거리로 어림한 값입니다. 회색 네모 「숙」 핀이 숙소입니다.</div>`;
  $('#list').innerHTML=l; $('#list').scrollTop=0;
  // 지도
  layer.clearLayers(); pins=[]; const placed={}; const pts=[];
